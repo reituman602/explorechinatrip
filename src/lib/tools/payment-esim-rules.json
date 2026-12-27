@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "verifiedDate": "2026-12-26",
+    "officialSources": [
+      {
+        "title": "Alipay International Card Fee Policy (<=200 RMB waived, >200 RMB 3%)",
+        "url": "https://www.alipayplus.com/",
+        "publishedDate": "2026-01-01"
+      },
+      {
+        "title": "WeChat Pay International Card Guide & TenPayGo Launch",
+        "url": "https://www.wechat.com/",
+        "publishedDate": "2026-09-24"
+      }
+    ]
+  },
+  "paymentRules": {
+    "freeThresholdRmb": 200,
+    "foreignCardFeeRate": 0.03,
+    "wechatFirstBindPromoEnd": "2026-12-31",
+    "tenpayGoLaunchDate": "2026-09-24",
+    "defaultCnyPerUsd": 7.2
+  },
+  "phoneProfiles": [
+    {
+      "id": "IPHONE_US_ESIM_ONLY",
+      "label": "iPhone 14/15/16/17 (US Model — eSIM Only, No Physical SIM Slot)",
+      "supportsEsim": true,
+      "supportsPhysicalSim": false,
+      "carrierLockRisk": "high",
+      "note": "No physical SIM tray. You MUST unlock your phone with your US carrier before flying and install a travel roaming eSIM before landing."
+    },
+    {
+      "id": "IPHONE_GLOBAL_DUAL",
+      "label": "iPhone (UK / EU / Canada / Australia / Japan — eSIM + Physical SIM)",
+      "supportsEsim": true,
+      "supportsPhysicalSim": true,
+      "carrierLockRisk": "low",
+      "note": "Best flexibility: install a roaming eSIM before departure (bypasses firewall natively) and keep your home SIM on standby for 2FA SMS."
+    },
+    {
+      "id": "IPHONE_CN_HK_NO_ESIM",
+      "label": "iPhone bought in Mainland China / HK / Macao (Dual Physical SIM, No eSIM)",
+      "supportsEsim": false,
+      "supportsPhysicalSim": true,
+      "carrierLockRisk": "none",
+      "note": "Hardware does NOT support eSIM (except limited Air/newer exceptions). Use a roaming physical SIM from Hong Kong/home carrier or buy a Mainland airport SIM + vetted VPN."
+    },
+    {
+      "id": "ANDROID_ESIM_READY",
+      "label": "Android Flagship with eSIM (Pixel / Samsung Galaxy S/Z / Recent Flagships)",
+      "supportsEsim": true,
+      "supportsPhysicalSim": true,
+      "carrierLockRisk": "medium",
+      "note": "Verify your specific model is carrier-unlocked and eSIM-enabled in Settings -> SIMs. Travel roaming eSIM lets Google Maps, Gmail, and WhatsApp work natively on cellular."
+    },
+    {
+      "id": "ANDROID_NO_ESIM",
+      "label": "Older / Budget Android (Physical SIM Only, No eSIM)",
+      "supportsEsim": false,
+      "supportsPhysicalSim": true,
+      "carrierLockRisk": "low",
+      "note": "Requires international roaming from home carrier, a Hong Kong roaming SIM, or a China local SIM paired with a VPN pre-installed BEFORE arriving in China."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+name = "explorechinatrip"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+pages_build_output_dir = "./dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "explorechinatrip-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+[vars]
+PUBLIC_SITE_URL = "https://explorechinatrip.com"
+PUBLIC_TURNSTILE_SITE_KEY = "REPLACE_WITH_TURNSTILE_SITE_KEY"
+
+# Configure secrets in Cloudflare Pages Dashboard -> Settings -> Environment variables
+# (and locally in .dev.vars which is gitignored):
+# TURNSTILE_SECRET_KEY
+# IP_HASH_SALT
+# TELEGRAM_BOT_TOKEN
+# TELEGRAM_ADMIN_CHAT_ID

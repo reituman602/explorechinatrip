@@ -1,0 +1,1085 @@
+{
+  "$schema": "./rules.schema.json",
+  "meta": {
+    "policyVersion": "2026-08-20-nia-57c-65p-24r",
+    "verifiedDate": "2026-12-25",
+    "maxStayHours": 240,
+    "officialSources": [
+      {
+        "title": "NIA 240-Hour Visa-Free Transit Policy (57 Countries, 65 Ports, 24 Regions)",
+        "url": "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
+        "publishedDate": "2026-08-20"
+      },
+      {
+        "title": "NIA English Notice: Kyrgyzstan & Vietnam Added to 240h TWOV",
+        "url": "https://en.nia.gov.cn/n147418/n147468/c217849/content.html",
+        "publishedDate": "2026-08-20"
+      },
+      {
+        "title": "NIA List of Countries Covered by Unilateral 30-Day Visa Exemption",
+        "url": "https://en.nia.gov.cn/n147418/n147463/c183390/content.html",
+        "publishedDate": "2026-02-17"
+      }
+    ]
+  },
+  "countries": {
+    "twov57": [
+      "AT",
+      "BE",
+      "CZ",
+      "DK",
+      "EE",
+      "FI",
+      "FR",
+      "DE",
+      "GR",
+      "HU",
+      "IS",
+      "IT",
+      "LV",
+      "LT",
+      "LU",
+      "MT",
+      "NL",
+      "PL",
+      "PT",
+      "SK",
+      "SI",
+      "ES",
+      "SE",
+      "CH",
+      "NO",
+      "MC",
+      "RU",
+      "GB",
+      "IE",
+      "CY",
+      "BG",
+      "RO",
+      "UA",
+      "RS",
+      "HR",
+      "BA",
+      "ME",
+      "MK",
+      "AL",
+      "BY",
+      "US",
+      "CA",
+      "BR",
+      "MX",
+      "AR",
+      "CL",
+      "AU",
+      "NZ",
+      "KR",
+      "JP",
+      "SG",
+      "BN",
+      "AE",
+      "QA",
+      "ID",
+      "VN",
+      "KG"
+    ],
+    "unilateral30d": {
+      "validUntil": "2028-12-31",
+      "noEndDateCodes": [
+        "BN"
+      ],
+      "codes": [
+        "AD",
+        "AT",
+        "BE",
+        "BG",
+        "HR",
+        "CY",
+        "DK",
+        "EE",
+        "FI",
+        "FR",
+        "DE",
+        "GR",
+        "HU",
+        "IS",
+        "IE",
+        "IT",
+        "LV",
+        "LI",
+        "LU",
+        "MT",
+        "MC",
+        "ME",
+        "NL",
+        "MK",
+        "NO",
+        "PL",
+        "PT",
+        "RO",
+        "RU",
+        "SK",
+        "SI",
+        "ES",
+        "SE",
+        "CH",
+        "GB",
+        "AU",
+        "NZ",
+        "BH",
+        "BN",
+        "JP",
+        "KW",
+        "OM",
+        "KR",
+        "SA",
+        "AR",
+        "BR",
+        "CA",
+        "CL",
+        "PE",
+        "UY"
+      ]
+    },
+    "mutualVisaFree": [
+      "AL",
+      "AG",
+      "AM",
+      "BS",
+      "BB",
+      "BY",
+      "BA",
+      "DM",
+      "EC",
+      "FJ",
+      "GE",
+      "GD",
+      "KZ",
+      "MV",
+      "MU",
+      "MY",
+      "QA",
+      "RS",
+      "SC",
+      "SG",
+      "SB",
+      "SR",
+      "TH",
+      "TO",
+      "AE",
+      "UZ"
+    ],
+    "specialRegions": [
+      "HK",
+      "MO",
+      "TW"
+    ]
+  },
+  "provinces": [
+    {
+      "code": "BJ",
+      "name": "Beijing",
+      "scope": "whole"
+    },
+    {
+      "code": "TJ",
+      "name": "Tianjin",
+      "scope": "whole"
+    },
+    {
+      "code": "HE",
+      "name": "Hebei",
+      "scope": "whole"
+    },
+    {
+      "code": "LN",
+      "name": "Liaoning",
+      "scope": "whole"
+    },
+    {
+      "code": "SH",
+      "name": "Shanghai",
+      "scope": "whole"
+    },
+    {
+      "code": "JS",
+      "name": "Jiangsu",
+      "scope": "whole"
+    },
+    {
+      "code": "ZJ",
+      "name": "Zhejiang",
+      "scope": "whole"
+    },
+    {
+      "code": "AH",
+      "name": "Anhui",
+      "scope": "whole"
+    },
+    {
+      "code": "FJ",
+      "name": "Fujian",
+      "scope": "whole"
+    },
+    {
+      "code": "SD",
+      "name": "Shandong",
+      "scope": "whole"
+    },
+    {
+      "code": "HA",
+      "name": "Henan",
+      "scope": "whole"
+    },
+    {
+      "code": "HB",
+      "name": "Hubei",
+      "scope": "whole"
+    },
+    {
+      "code": "HN",
+      "name": "Hunan",
+      "scope": "whole"
+    },
+    {
+      "code": "GD",
+      "name": "Guangdong",
+      "scope": "whole",
+      "allowAnyOpenExitPort": true
+    },
+    {
+      "code": "HI",
+      "name": "Hainan",
+      "scope": "whole"
+    },
+    {
+      "code": "CQ",
+      "name": "Chongqing",
+      "scope": "whole"
+    },
+    {
+      "code": "GZ",
+      "name": "Guizhou",
+      "scope": "whole"
+    },
+    {
+      "code": "SN",
+      "name": "Shaanxi",
+      "scope": "whole"
+    },
+    {
+      "code": "SX",
+      "name": "Shanxi",
+      "scope": "partial",
+      "permittedCities": [
+        {
+          "id": "SX_TAIYUAN",
+          "name": "Taiyuan"
+        },
+        {
+          "id": "SX_DATONG",
+          "name": "Datong"
+        }
+      ],
+      "restrictedTraps": [
+        {
+          "id": "TRAP_PINGYAO",
+          "name": "Pingyao Ancient City",
+          "prefecture": "Jinzhong",
+          "nearestAllowed": "Taiyuan"
+        },
+        {
+          "id": "TRAP_WUTAISHAN",
+          "name": "Mount Wutai (Wutaishan)",
+          "prefecture": "Xinzhou",
+          "nearestAllowed": "Taiyuan or Datong"
+        },
+        {
+          "id": "TRAP_HUKOU",
+          "name": "Hukou Waterfall (Shanxi side)",
+          "prefecture": "Linfen",
+          "nearestAllowed": "Xi'an / Shaanxi side"
+        }
+      ]
+    },
+    {
+      "code": "HL",
+      "name": "Heilongjiang",
+      "scope": "partial",
+      "permittedCities": [
+        {
+          "id": "HL_HARBIN",
+          "name": "Harbin"
+        }
+      ],
+      "restrictedTraps": [
+        {
+          "id": "TRAP_XUEXIANG",
+          "name": "China Snow Town (Xuexiang)",
+          "prefecture": "Mudanjiang",
+          "nearestAllowed": "Harbin (incl. Yabuli)"
+        },
+        {
+          "id": "TRAP_MOHE",
+          "name": "Mohe (Arctic Village)",
+          "prefecture": "Daxing'anling",
+          "nearestAllowed": "Harbin"
+        }
+      ]
+    },
+    {
+      "code": "JX",
+      "name": "Jiangxi",
+      "scope": "partial",
+      "permittedCities": [
+        {
+          "id": "JX_NANCHANG",
+          "name": "Nanchang"
+        },
+        {
+          "id": "JX_JINGDEZHEN",
+          "name": "Jingdezhen"
+        }
+      ],
+      "restrictedTraps": [
+        {
+          "id": "TRAP_WUYUAN",
+          "name": "Wuyuan Villages",
+          "prefecture": "Shangrao",
+          "nearestAllowed": "Jingdezhen or Huangshan (Anhui)"
+        },
+        {
+          "id": "TRAP_LUSHAN",
+          "name": "Mount Lushan",
+          "prefecture": "Jiujiang",
+          "nearestAllowed": "Nanchang"
+        }
+      ]
+    },
+    {
+      "code": "GX",
+      "name": "Guangxi",
+      "scope": "partial",
+      "permittedCities": [
+        {
+          "id": "GX_NANNING",
+          "name": "Nanning"
+        },
+        {
+          "id": "GX_LIUZHOU",
+          "name": "Liuzhou"
+        },
+        {
+          "id": "GX_GUILIN",
+          "name": "Guilin (incl. Yangshuo)"
+        },
+        {
+          "id": "GX_WUZHOU",
+          "name": "Wuzhou"
+        },
+        {
+          "id": "GX_BEIHAI",
+          "name": "Beihai"
+        },
+        {
+          "id": "GX_FANGCHENGGANG",
+          "name": "Fangchenggang"
+        },
+        {
+          "id": "GX_QINZHOU",
+          "name": "Qinzhou"
+        },
+        {
+          "id": "GX_GUIGANG",
+          "name": "Guigang"
+        },
+        {
+          "id": "GX_YULIN",
+          "name": "Yulin"
+        },
+        {
+          "id": "GX_HEZHOU",
+          "name": "Hezhou"
+        },
+        {
+          "id": "GX_HECHI",
+          "name": "Hechi"
+        },
+        {
+          "id": "GX_LAIBIN",
+          "name": "Laibin"
+        }
+      ],
+      "restrictedTraps": [
+        {
+          "id": "TRAP_DETIAN",
+          "name": "Detian Transnational Waterfall",
+          "prefecture": "Chongzuo",
+          "nearestAllowed": "Nanning"
+        },
+        {
+          "id": "TRAP_BAISE",
+          "name": "Baise (Tongling Gorge)",
+          "prefecture": "Baise",
+          "nearestAllowed": "Nanning or Hechi"
+        }
+      ]
+    },
+    {
+      "code": "SC",
+      "name": "Sichuan",
+      "scope": "partial",
+      "permittedCities": [
+        {
+          "id": "SC_CHENGDU",
+          "name": "Chengdu"
+        },
+        {
+          "id": "SC_ZIGONG",
+          "name": "Zigong"
+        },
+        {
+          "id": "SC_LUZHOU",
+          "name": "Luzhou"
+        },
+        {
+          "id": "SC_DEYANG",
+          "name": "Deyang (incl. Sanxingdui)"
+        },
+        {
+          "id": "SC_SUINING",
+          "name": "Suining"
+        },
+        {
+          "id": "SC_NEIJIANG",
+          "name": "Neijiang"
+        },
+        {
+          "id": "SC_LESHAN",
+          "name": "Leshan (incl. Mt. Emei)"
+        },
+        {
+          "id": "SC_YIBIN",
+          "name": "Yibin"
+        },
+        {
+          "id": "SC_YAAN",
+          "name": "Ya'an"
+        },
+        {
+          "id": "SC_MEISHAN",
+          "name": "Meishan"
+        },
+        {
+          "id": "SC_ZIYANG",
+          "name": "Ziyang"
+        }
+      ],
+      "restrictedTraps": [
+        {
+          "id": "TRAP_JIUZHAIGOU",
+          "name": "Jiuzhaigou & Huanglong",
+          "prefecture": "Aba Prefecture",
+          "nearestAllowed": "Chengdu or Leshan"
+        },
+        {
+          "id": "TRAP_YADING",
+          "name": "Daocheng Yading",
+          "prefecture": "Garze Prefecture",
+          "nearestAllowed": "Chengdu or Ya'an"
+        },
+        {
+          "id": "TRAP_SIGUNIANG",
+          "name": "Mount Siguniang",
+          "prefecture": "Aba Prefecture",
+          "nearestAllowed": "Chengdu"
+        }
+      ]
+    },
+    {
+      "code": "YN",
+      "name": "Yunnan",
+      "scope": "partial",
+      "permittedCities": [
+        {
+          "id": "YN_KUNMING",
+          "name": "Kunming"
+        },
+        {
+          "id": "YN_YUXI",
+          "name": "Yuxi"
+        },
+        {
+          "id": "YN_CHUXIONG",
+          "name": "Chuxiong"
+        },
+        {
+          "id": "YN_HONGHE",
+          "name": "Honghe (incl. Yuanyang Terraces)"
+        },
+        {
+          "id": "YN_WENSHAN",
+          "name": "Wenshan"
+        },
+        {
+          "id": "YN_PUER",
+          "name": "Pu'er"
+        },
+        {
+          "id": "YN_XISHUANGBANNA",
+          "name": "Xishuangbanna"
+        },
+        {
+          "id": "YN_DALI",
+          "name": "Dali"
+        },
+        {
+          "id": "YN_LIJIANG",
+          "name": "Lijiang"
+        }
+      ],
+      "restrictedTraps": [
+        {
+          "id": "TRAP_SHANGRILA",
+          "name": "Shangri-La (Zhongdian)",
+          "prefecture": "Diqing Prefecture",
+          "nearestAllowed": "Lijiang or Dali"
+        },
+        {
+          "id": "TRAP_TENGCHONG",
+          "name": "Tengchong",
+          "prefecture": "Baoshan",
+          "nearestAllowed": "Dali"
+        }
+      ]
+    }
+  ],
+  "excludedProvinces": [
+    {
+      "code": "XZ",
+      "name": "Tibet (Xizang)",
+      "popularSpots": [
+        {
+          "id": "EX_LHASA",
+          "name": "Lhasa / Tibet"
+        }
+      ]
+    },
+    {
+      "code": "XJ",
+      "name": "Xinjiang",
+      "popularSpots": [
+        {
+          "id": "EX_URUMQI",
+          "name": "Urumqi / Kashgar / Kanas"
+        }
+      ]
+    },
+    {
+      "code": "NM",
+      "name": "Inner Mongolia",
+      "popularSpots": [
+        {
+          "id": "EX_HOHHOT",
+          "name": "Hohhot / Hulunbuir"
+        }
+      ]
+    },
+    {
+      "code": "GS",
+      "name": "Gansu",
+      "popularSpots": [
+        {
+          "id": "EX_DUNHUANG",
+          "name": "Dunhuang / Zhangye Danxia / Lanzhou"
+        }
+      ]
+    },
+    {
+      "code": "QH",
+      "name": "Qinghai",
+      "popularSpots": [
+        {
+          "id": "EX_XINING",
+          "name": "Xining / Qinghai Lake"
+        }
+      ]
+    },
+    {
+      "code": "NX",
+      "name": "Ningxia",
+      "popularSpots": [
+        {
+          "id": "EX_YINCHUAN",
+          "name": "Yinchuan / Shapotou"
+        }
+      ]
+    },
+    {
+      "code": "JL",
+      "name": "Jilin",
+      "popularSpots": [
+        {
+          "id": "EX_CHANGBAI",
+          "name": "Changbai Mountain / Changchun"
+        }
+      ]
+    }
+  ],
+  "ports": [
+    {
+      "code": "PEK",
+      "name": "Beijing Capital Intl Airport",
+      "provinceCode": "BJ",
+      "mode": "air",
+      "primaryCity": "Beijing"
+    },
+    {
+      "code": "PKX",
+      "name": "Beijing Daxing Intl Airport",
+      "provinceCode": "BJ",
+      "mode": "air",
+      "primaryCity": "Beijing"
+    },
+    {
+      "code": "TSN",
+      "name": "Tianjin Binhai Intl Airport",
+      "provinceCode": "TJ",
+      "mode": "air",
+      "primaryCity": "Tianjin"
+    },
+    {
+      "code": "TJPORT",
+      "name": "Tianjin Seaport (Passenger)",
+      "provinceCode": "TJ",
+      "mode": "sea",
+      "primaryCity": "Tianjin"
+    },
+    {
+      "code": "SJW",
+      "name": "Shijiazhuang Zhengding Intl Airport",
+      "provinceCode": "HE",
+      "mode": "air",
+      "primaryCity": "Shijiazhuang"
+    },
+    {
+      "code": "QHDPORT",
+      "name": "Qinhuangdao Seaport (Passenger)",
+      "provinceCode": "HE",
+      "mode": "sea",
+      "primaryCity": "Qinhuangdao"
+    },
+    {
+      "code": "SHE",
+      "name": "Shenyang Taoxian Intl Airport",
+      "provinceCode": "LN",
+      "mode": "air",
+      "primaryCity": "Shenyang"
+    },
+    {
+      "code": "DLC",
+      "name": "Dalian Zhoushuizi Intl Airport",
+      "provinceCode": "LN",
+      "mode": "air",
+      "primaryCity": "Dalian"
+    },
+    {
+      "code": "DLCPORT",
+      "name": "Dalian Seaport (Passenger)",
+      "provinceCode": "LN",
+      "mode": "sea",
+      "primaryCity": "Dalian"
+    },
+    {
+      "code": "SHA",
+      "name": "Shanghai Hongqiao Intl Airport",
+      "provinceCode": "SH",
+      "mode": "air",
+      "primaryCity": "Shanghai"
+    },
+    {
+      "code": "PVG",
+      "name": "Shanghai Pudong Intl Airport",
+      "provinceCode": "SH",
+      "mode": "air",
+      "primaryCity": "Shanghai"
+    },
+    {
+      "code": "SHAPORT",
+      "name": "Shanghai Seaport (Passenger)",
+      "provinceCode": "SH",
+      "mode": "sea",
+      "primaryCity": "Shanghai"
+    },
+    {
+      "code": "NKG",
+      "name": "Nanjing Lukou Intl Airport",
+      "provinceCode": "JS",
+      "mode": "air",
+      "primaryCity": "Nanjing"
+    },
+    {
+      "code": "WUX",
+      "name": "Wuxi Sunan Shuofang Intl Airport",
+      "provinceCode": "JS",
+      "mode": "air",
+      "primaryCity": "Wuxi"
+    },
+    {
+      "code": "YTY",
+      "name": "Yangzhou Taizhou Intl Airport",
+      "provinceCode": "JS",
+      "mode": "air",
+      "primaryCity": "Yangzhou"
+    },
+    {
+      "code": "LYGPORT",
+      "name": "Lianyungang Seaport (Passenger)",
+      "provinceCode": "JS",
+      "mode": "sea",
+      "primaryCity": "Lianyungang"
+    },
+    {
+      "code": "HGH",
+      "name": "Hangzhou Xiaoshan Intl Airport",
+      "provinceCode": "ZJ",
+      "mode": "air",
+      "primaryCity": "Hangzhou"
+    },
+    {
+      "code": "NGB",
+      "name": "Ningbo Lishe Intl Airport",
+      "provinceCode": "ZJ",
+      "mode": "air",
+      "primaryCity": "Ningbo"
+    },
+    {
+      "code": "WNZ",
+      "name": "Wenzhou Longwan Intl Airport",
+      "provinceCode": "ZJ",
+      "mode": "air",
+      "primaryCity": "Wenzhou"
+    },
+    {
+      "code": "YIW",
+      "name": "Yiwu Airport",
+      "provinceCode": "ZJ",
+      "mode": "air",
+      "primaryCity": "Yiwu"
+    },
+    {
+      "code": "WNZPORT",
+      "name": "Wenzhou Port (Passenger)",
+      "provinceCode": "ZJ",
+      "mode": "sea",
+      "primaryCity": "Wenzhou"
+    },
+    {
+      "code": "ZSPORT_ZJ",
+      "name": "Zhoushan Port (Passenger)",
+      "provinceCode": "ZJ",
+      "mode": "sea",
+      "primaryCity": "Zhoushan"
+    },
+    {
+      "code": "HFE",
+      "name": "Hefei Xinqiao Intl Airport",
+      "provinceCode": "AH",
+      "mode": "air",
+      "primaryCity": "Hefei"
+    },
+    {
+      "code": "TXN",
+      "name": "Huangshan Tunxi Intl Airport",
+      "provinceCode": "AH",
+      "mode": "air",
+      "primaryCity": "Huangshan"
+    },
+    {
+      "code": "FOC",
+      "name": "Fuzhou Changle Intl Airport",
+      "provinceCode": "FJ",
+      "mode": "air",
+      "primaryCity": "Fuzhou"
+    },
+    {
+      "code": "XMN",
+      "name": "Xiamen Gaoqi Intl Airport",
+      "provinceCode": "FJ",
+      "mode": "air",
+      "primaryCity": "Xiamen"
+    },
+    {
+      "code": "JJN",
+      "name": "Quanzhou Jinjiang Intl Airport",
+      "provinceCode": "FJ",
+      "mode": "air",
+      "primaryCity": "Quanzhou"
+    },
+    {
+      "code": "WUS",
+      "name": "Wuyishan Airport",
+      "provinceCode": "FJ",
+      "mode": "air",
+      "primaryCity": "Wuyishan"
+    },
+    {
+      "code": "XMNPORT",
+      "name": "Xiamen Seaport (Passenger)",
+      "provinceCode": "FJ",
+      "mode": "sea",
+      "primaryCity": "Xiamen"
+    },
+    {
+      "code": "TNA",
+      "name": "Jinan Yaoqiang Intl Airport",
+      "provinceCode": "SD",
+      "mode": "air",
+      "primaryCity": "Jinan"
+    },
+    {
+      "code": "TAO",
+      "name": "Qingdao Jiaodong Intl Airport",
+      "provinceCode": "SD",
+      "mode": "air",
+      "primaryCity": "Qingdao"
+    },
+    {
+      "code": "YNT",
+      "name": "Yantai Penglai Intl Airport",
+      "provinceCode": "SD",
+      "mode": "air",
+      "primaryCity": "Yantai"
+    },
+    {
+      "code": "WEH",
+      "name": "Weihai Dashuibo Intl Airport",
+      "provinceCode": "SD",
+      "mode": "air",
+      "primaryCity": "Weihai"
+    },
+    {
+      "code": "TAOPORT",
+      "name": "Qingdao Seaport (Passenger)",
+      "provinceCode": "SD",
+      "mode": "sea",
+      "primaryCity": "Qingdao"
+    },
+    {
+      "code": "CGO",
+      "name": "Zhengzhou Xinzheng Intl Airport",
+      "provinceCode": "HA",
+      "mode": "air",
+      "primaryCity": "Zhengzhou"
+    },
+    {
+      "code": "WUH",
+      "name": "Wuhan Tianhe Intl Airport",
+      "provinceCode": "HB",
+      "mode": "air",
+      "primaryCity": "Wuhan"
+    },
+    {
+      "code": "CSX",
+      "name": "Changsha Huanghua Intl Airport",
+      "provinceCode": "HN",
+      "mode": "air",
+      "primaryCity": "Changsha"
+    },
+    {
+      "code": "DYG",
+      "name": "Zhangjiajie Hehua Intl Airport",
+      "provinceCode": "HN",
+      "mode": "air",
+      "primaryCity": "Zhangjiajie"
+    },
+    {
+      "code": "CAN",
+      "name": "Guangzhou Baiyun Intl Airport",
+      "provinceCode": "GD",
+      "mode": "air",
+      "primaryCity": "Guangzhou"
+    },
+    {
+      "code": "SZX",
+      "name": "Shenzhen Bao'an Intl Airport",
+      "provinceCode": "GD",
+      "mode": "air",
+      "primaryCity": "Shenzhen"
+    },
+    {
+      "code": "SWA",
+      "name": "Jieyang Chaoshan Intl Airport",
+      "provinceCode": "GD",
+      "mode": "air",
+      "primaryCity": "Shantou"
+    },
+    {
+      "code": "NSAPORT",
+      "name": "Nansha Port (Passenger)",
+      "provinceCode": "GD",
+      "mode": "sea",
+      "primaryCity": "Guangzhou"
+    },
+    {
+      "code": "SKUPORT",
+      "name": "Shekou Port (Passenger)",
+      "provinceCode": "GD",
+      "mode": "sea",
+      "primaryCity": "Shenzhen"
+    },
+    {
+      "code": "PZHPORT",
+      "name": "Guangzhou Pazhou Passenger Port",
+      "provinceCode": "GD",
+      "mode": "sea",
+      "primaryCity": "Guangzhou"
+    },
+    {
+      "code": "HQPORT",
+      "name": "Hengqin Port",
+      "provinceCode": "GD",
+      "mode": "land",
+      "primaryCity": "Zhuhai"
+    },
+    {
+      "code": "HZMBPORT",
+      "name": "Hong Kong-Zhuhai-Macao Bridge Port",
+      "provinceCode": "GD",
+      "mode": "land",
+      "primaryCity": "Zhuhai"
+    },
+    {
+      "code": "ZSPORT_GD",
+      "name": "Zhongshan Port (Passenger)",
+      "provinceCode": "GD",
+      "mode": "sea",
+      "primaryCity": "Zhongshan"
+    },
+    {
+      "code": "WKX",
+      "name": "Guangzhou-Shenzhen-HK HSR West Kowloon Station",
+      "provinceCode": "GD",
+      "mode": "rail",
+      "primaryCity": "Shenzhen"
+    },
+    {
+      "code": "HAK",
+      "name": "Haikou Meilan Intl Airport",
+      "provinceCode": "HI",
+      "mode": "air",
+      "primaryCity": "Haikou"
+    },
+    {
+      "code": "SYX",
+      "name": "Sanya Phoenix Intl Airport",
+      "provinceCode": "HI",
+      "mode": "air",
+      "primaryCity": "Sanya"
+    },
+    {
+      "code": "CKG",
+      "name": "Chongqing Jiangbei Intl Airport",
+      "provinceCode": "CQ",
+      "mode": "air",
+      "primaryCity": "Chongqing"
+    },
+    {
+      "code": "KWE",
+      "name": "Guiyang Longdongbao Intl Airport",
+      "provinceCode": "GZ",
+      "mode": "air",
+      "primaryCity": "Guiyang"
+    },
+    {
+      "code": "XIY",
+      "name": "Xi'an Xianyang Intl Airport",
+      "provinceCode": "SN",
+      "mode": "air",
+      "primaryCity": "Xi'an"
+    },
+    {
+      "code": "TYN",
+      "name": "Taiyuan Wusu Intl Airport",
+      "provinceCode": "SX",
+      "mode": "air",
+      "primaryCity": "Taiyuan"
+    },
+    {
+      "code": "HRB",
+      "name": "Harbin Taiping Intl Airport",
+      "provinceCode": "HL",
+      "mode": "air",
+      "primaryCity": "Harbin"
+    },
+    {
+      "code": "KHN",
+      "name": "Nanchang Changbei Intl Airport",
+      "provinceCode": "JX",
+      "mode": "air",
+      "primaryCity": "Nanchang"
+    },
+    {
+      "code": "NNG",
+      "name": "Nanning Wuxu Intl Airport",
+      "provinceCode": "GX",
+      "mode": "air",
+      "primaryCity": "Nanning"
+    },
+    {
+      "code": "KWL",
+      "name": "Guilin Liangjiang Intl Airport",
+      "provinceCode": "GX",
+      "mode": "air",
+      "primaryCity": "Guilin"
+    },
+    {
+      "code": "BHY",
+      "name": "Beihai Fucheng Airport",
+      "provinceCode": "GX",
+      "mode": "air",
+      "primaryCity": "Beihai"
+    },
+    {
+      "code": "BHYPORT",
+      "name": "Beihai Seaport (Passenger)",
+      "provinceCode": "GX",
+      "mode": "sea",
+      "primaryCity": "Beihai"
+    },
+    {
+      "code": "CTU",
+      "name": "Chengdu Shuangliu Intl Airport",
+      "provinceCode": "SC",
+      "mode": "air",
+      "primaryCity": "Chengdu"
+    },
+    {
+      "code": "TFU",
+      "name": "Chengdu Tianfu Intl Airport",
+      "provinceCode": "SC",
+      "mode": "air",
+      "primaryCity": "Chengdu"
+    },
+    {
+      "code": "KMG",
+      "name": "Kunming Changshui Intl Airport",
+      "provinceCode": "YN",
+      "mode": "air",
+      "primaryCity": "Kunming"
+    },
+    {
+      "code": "LJG",
+      "name": "Lijiang Sanyi Intl Airport",
+      "provinceCode": "YN",
+      "mode": "air",
+      "primaryCity": "Lijiang"
+    },
+    {
+      "code": "MOHAN_RAIL",
+      "name": "Mohan Railway Port",
+      "provinceCode": "YN",
+      "mode": "rail",
+      "primaryCity": "Xishuangbanna"
+    }
+  ]
+}

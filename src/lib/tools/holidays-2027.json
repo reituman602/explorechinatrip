@@ -1,0 +1,218 @@
+{
+  "meta": {
+    "year": 2027,
+    "verifiedDate": "2026-12-26",
+    "officialNoticeRef": "State Council General Office Notice (Guo Ban Fa Ming Dian [2026] No. 10)",
+    "officialSources": [
+      {
+        "title": "State Council General Office Notice on 2027 Public Holiday Arrangements",
+        "url": "https://www.xinhuanet.com/politics/20261105/69adf4f2f2db490c9fc518874a24d602/c.html",
+        "publishedDate": "2026-11-05"
+      },
+      {
+        "title": "China Railway 12306 15-Day Advance Ticket Presale Rule",
+        "url": "https://www.12306.cn/mormhweb/zxdt/202205/t20220531_37508.html",
+        "publishedDate": "2022-05-31"
+      }
+    ]
+  },
+  "holidays": [
+    {
+      "id": "NEW_YEAR_2027",
+      "name": "New Year's Day",
+      "chineseName": "元旦",
+      "startDate": "2027-01-01",
+      "endDate": "2027-01-03",
+      "daysOff": 3,
+      "crowdLevel": "amber",
+      "advice": "Busy in Tier-1 downtown areas (Shanghai/Beijing) on Dec 31-Jan 2; manageable compared to Golden Weeks."
+    },
+    {
+      "id": "SPRING_FESTIVAL_2027",
+      "name": "Spring Festival (Chinese New Year)",
+      "chineseName": "春节",
+      "startDate": "2027-02-05",
+      "endDate": "2027-02-13",
+      "daysOff": 9,
+      "crowdLevel": "red",
+      "rushWindowStart": "2027-01-29",
+      "rushWindowEnd": "2027-02-16",
+      "advice": "Extreme domestic rail demand (Chunyun). Trains sell out in seconds on T-14 release; many independent restaurants close Feb 5-7 while major tourist sites surge Feb 7-12."
+    },
+    {
+      "id": "QINGMING_2027",
+      "name": "Qingming Festival (Tomb-Sweeping Day)",
+      "chineseName": "清明节",
+      "startDate": "2027-04-03",
+      "endDate": "2027-04-05",
+      "daysOff": 3,
+      "crowdLevel": "amber",
+      "advice": "Heavy regional rail traffic out of Beijing/Shanghai/Guangzhou on Apr 2 evening and Apr 5 afternoon; spring parks and Hangzhou West Lake are very crowded."
+    },
+    {
+      "id": "LABOR_DAY_2027",
+      "name": "Labor Day Holiday",
+      "chineseName": "劳动节",
+      "startDate": "2027-05-01",
+      "endDate": "2027-05-05",
+      "daysOff": 5,
+      "crowdLevel": "red",
+      "rushWindowStart": "2027-04-30",
+      "rushWindowEnd": "2027-05-06",
+      "advice": "Second busiest tourism peak of the year. Major attractions (Great Wall, Forbidden City, Terracotta Army, Zhangjiajie) hit daily caps quickly and hotel prices surge 50-120%."
+    },
+    {
+      "id": "DRAGON_BOAT_2027",
+      "name": "Dragon Boat Festival",
+      "chineseName": "端午节",
+      "startDate": "2027-06-09",
+      "endDate": "2027-06-09",
+      "daysOff": 1,
+      "crowdLevel": "amber",
+      "advice": "Falls on a Wednesday with no weekend swap; low nationwide disruption, moderate local crowds around rivers/lakes."
+    },
+    {
+      "id": "MID_AUTUMN_2027",
+      "name": "Mid-Autumn Festival",
+      "chineseName": "中秋节",
+      "startDate": "2027-09-15",
+      "endDate": "2027-09-15",
+      "daysOff": 1,
+      "crowdLevel": "amber",
+      "advice": "Single Wednesday off with no make-up workday; manageable crowds before the late-September pre-Golden-Week ramp-up."
+    },
+    {
+      "id": "NATIONAL_DAY_2027",
+      "name": "National Day Golden Week",
+      "chineseName": "国庆节",
+      "startDate": "2027-10-01",
+      "endDate": "2027-10-07",
+      "daysOff": 7,
+      "crowdLevel": "red",
+      "rushWindowStart": "2027-09-30",
+      "rushWindowEnd": "2027-10-08",
+      "advice": "Peak domestic leisure travel week across all of China. Avoid if flexible, or lock refundable hotels months ahead and expect sold-out trains on T-14."
+    }
+  ],
+  "makeupWorkdays": [
+    {
+      "date": "2027-01-31",
+      "weekday": "Sunday",
+      "relatedHoliday": "Spring Festival",
+      "note": "Official working Sunday (tiaoxiu). Normal weekday commuter rush hour applies."
+    },
+    {
+      "date": "2027-02-14",
+      "weekday": "Sunday",
+      "relatedHoliday": "Spring Festival",
+      "note": "Official working Sunday (tiaoxiu). Offices/banks open; post-holiday return rail rush."
+    },
+    {
+      "date": "2027-05-08",
+      "weekday": "Saturday",
+      "relatedHoliday": "Labor Day",
+      "note": "Official working Saturday (tiaoxiu). Weekday traffic & metro peak apply."
+    },
+    {
+      "date": "2027-09-26",
+      "weekday": "Sunday",
+      "relatedHoliday": "National Day",
+      "note": "Official working Sunday (tiaoxiu). Weekday traffic & business hours apply."
+    },
+    {
+      "date": "2027-10-09",
+      "weekday": "Saturday",
+      "relatedHoliday": "National Day",
+      "note": "Official working Saturday (tiaoxiu). Weekday traffic & return transit rush."
+    }
+  ],
+  "schoolSummerPeak": {
+    "startDate": "2027-07-05",
+    "endDate": "2027-08-25",
+    "crowdLevel": "amber",
+    "advice": "China summer school break: high family crowds at Beijing museums, Great Wall, Shanghai Disneyland, and Chengdu Pandas; book timed museum tickets right at release."
+  },
+  "bookingWindows": {
+    "hsr12306": {
+      "daysBefore": 14,
+      "label": "China Railway 12306 High-Speed Train",
+      "note": "15-day presale inclusive of travel date (travel date minus 14 days). Exact drop time depends on departure station (verify in 12306 App). Beijing-Shanghai HSR also pilots T-30 to T-17 advance pre-booking.",
+      "stationPresets": [
+        {
+          "id": "BJ_WEST",
+          "name": "Beijing West (北京西)",
+          "releaseTimeCST": "08:00"
+        },
+        {
+          "id": "BJ_SOUTH",
+          "name": "Beijing South (北京南)",
+          "releaseTimeCST": "12:30"
+        },
+        {
+          "id": "SH_HONGQIAO",
+          "name": "Shanghai Hongqiao (上海虹桥)",
+          "releaseTimeCST": "13:30"
+        },
+        {
+          "id": "SH_STATION",
+          "name": "Shanghai Station (上海)",
+          "releaseTimeCST": "14:30"
+        },
+        {
+          "id": "GZ_SOUTH",
+          "name": "Guangzhou South (广州南)",
+          "releaseTimeCST": "10:00"
+        },
+        {
+          "id": "SZ_NORTH",
+          "name": "Shenzhen North (深圳北)",
+          "releaseTimeCST": "09:00"
+        },
+        {
+          "id": "CD_EAST",
+          "name": "Chengdu East (成都东)",
+          "releaseTimeCST": "15:00"
+        },
+        {
+          "id": "XA_NORTH",
+          "name": "Xi'an North (西安北)",
+          "releaseTimeCST": "08:30"
+        },
+        {
+          "id": "HZ_EAST",
+          "name": "Hangzhou East (杭州东)",
+          "releaseTimeCST": "10:30"
+        }
+      ]
+    },
+    "attractions": [
+      {
+        "id": "FORBIDDEN_CITY",
+        "name": "Forbidden City (Palace Museum)",
+        "daysBefore": 7,
+        "releaseTimeCST": "20:00",
+        "closedMondaysExceptHolidays": true,
+        "officialUrl": "https://bookingticket.dpm.org.cn/",
+        "note": "No gate sales. Free cancellation until 24:00 CST the night before. Refresh waves at 20:05-21:00 CST for unpaid timeouts."
+      },
+      {
+        "id": "TIANANMEN_SQUARE",
+        "name": "Tiananmen Square Entry Reservation",
+        "daysBefore": 7,
+        "releaseTimeCST": "12:00",
+        "closedMondaysExceptHolidays": false,
+        "officialUrl": "https://yuyue.tamgw.beijing.gov.cn/",
+        "note": "Separate free real-name reservation required if entering Tiananmen Square itself (Forbidden City ticket does not cover the square)."
+      },
+      {
+        "id": "NATIONAL_MUSEUM",
+        "name": "National Museum of China (Beijing)",
+        "daysBefore": 7,
+        "releaseTimeCST": "17:00",
+        "closedMondaysExceptHolidays": true,
+        "officialUrl": "https://en.chnmuseum.cn/",
+        "note": "Free real-name reservation; closed Mondays except statutory holidays."
+      }
+    ]
+  }
+}
