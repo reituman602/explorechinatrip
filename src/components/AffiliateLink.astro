@@ -1,0 +1,13 @@
+---
+import {buildAffiliateUrl, type AffiliatePartner} from '../lib/affiliate';
+import { getCollection } from 'astro:content';
+import PartnerBanner from './PartnerBanner';
+type Props = {partner:AffiliatePartner;subid:string};
+const {partner,subid}=Astro.props;
+const entry = (await getCollection('guides')).find(({data}) => Astro.url.pathname === '/'+data.category+'/'+data.slug+'/');
+if (entry?.data.pageMonetizationMode !== 'affiliate_only' || (entry.data.primaryAffiliate !== partner && entry.data.secondaryAffiliate !== partner)) {
+  throw new Error('Unexpected affiliate link at ' + Astro.url.pathname);
+}
+const offer = buildAffiliateUrl(partner,subid,Astro.url.pathname);
+---
+{offer?.creative ? <PartnerBanner {...offer.creative} offer={offer}/> : offer ? <a href={offer.href} rel={offer.rel} data-affiliate-subid={subid}><slot/> ↗</a> : <slot/>}

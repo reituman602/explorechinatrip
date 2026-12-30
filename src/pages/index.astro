@@ -1,0 +1,139 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Scenery from '../components/Scenery.astro';
+import { routes } from '../lib/itineraries';
+import DestinationGallery from '../components/WallLandscape.astro';
+import ToolIcon from '../components/ToolIcon.astro';
+import {getCollection} from 'astro:content';
+import {meta as calendar} from '../lib/tools/holidays-2027.json';
+import rules from '../lib/twov/rules.2026-08-20.json';
+import hainan from '../lib/twov/hainan.json';
+const tools = [
+  ['passport','240-hour transit checker','Check your passport, ports and onward flight.','/visa/240-hour-transit-without-visa/'],
+  ['calendar','Trip date planner','See holiday crowds and ticket release dates.','/tools/china-trip-date-planner/'],
+  ['budget','Trip cost calculator','Compare three budgets for your travel group.','/tools/china-trip-cost-calculator/'],
+  ['train','Train vs flight','Compare door-to-door times on 30 routes.','/guides/china-high-speed-trains-12306-vs-trip/'],
+  ['wallet','Payment fees','Calculate card fees before you pay.','/guides/china-payment-apps/'],
+  ['phone','eSIM readiness','Check your phone and roaming options.','/guides/china-esim-vpn/']
+] as const;
+const guides = (await getCollection('guides')).sort((a,b)=>a.id.localeCompare(b.id));
+import home from '../lib/home.json';
+const {destinations}=home;
+const featured=home.featured.map((path:string)=>guides.find(g=>'/'+g.data.category+'/'+g.data.slug+'/'===path)?.data).filter(Boolean);
+const steps = [
+  {title:'Check entry', categories:['visa']},
+  {title:'Plan logistics', categories:['guides']},
+  {title:'Compare & book', categories:['compare','itineraries']}
+];
+---
+<BaseLayout title="China trip planner, visa checks and travel guides" description="Plan an independent trip to China with passport checks, holiday alerts, ticket reminders and comparisons for rail, hotels and local guides.">
+<div class="wrap home">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Independent travel guide <span>2027</span></p>
+      <h1>{home.heading}{' '}<br/>to <em>{home.accent}</em><span>.</span></h1>
+      <p class="lede">{home.lede}</p>
+      <div class="actions">
+        <a class="button" href={home.href}>{home.cta}
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10h15m-6-6 6 6-6 6"/></svg>
+        </a>
+        <a class="text-link" href="#tools">Explore tools <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+    <DestinationGallery/>
+  </section>
+
+  <section class="stats" aria-label="Policy snapshot">
+    <a href="/visa/china-visa-free-countries/"><b>{rules.countries.unilateral30d.codes.length}</b><span>Visa-free countries</span><small>30-day entry</small></a>
+    <a href="/visa/240-hour-transit-without-visa/"><b>{rules.meta.maxStayHours}h</b><span>Visa-free transit</span><small>{rules.countries.twov57.length} nationalities</small></a>
+    <a href="/visa/240-hour-transit-without-visa/"><b>{rules.ports.length}</b><span>Entry ports</span><small>{rules.provinces.length} transit regions</small></a>
+    <a href="/visa/hainan-visa-free-guangzhou-transit/"><b>{hainan.codes.length}</b><span>Nationalities</span><small>Hainan visa waiver</small></a>
+  </section>
+  <p class="policy-note">Last verified: Dec 2026 · <a href="https://en.nia.gov.cn/n147418/n147463/c183412/content.html">NIA</a> &amp; <a href={calendar.officialSources[0].url}>State Council notices</a></p>
+
+  <section id="tools" class="band">
+    <div class="section-title">
+      <h2>Trip planning tools</h2>
+      <a class="text-link" href="/compare/china-private-guide-driver-cost/#compare-quotes">Compare private tour quotes →</a>
+    </div>
+    <div class="cards">
+      {tools.map(([icon,title,description,href])=><a href={href}>
+        <ToolIcon name={icon}/>
+        <div><h3>{title}</h3><p>{description}</p></div>
+        <svg class="card-open" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 13 13 3M3 3h10v10"/></svg>
+      </a>)}
+    </div>
+  </section>
+
+  <section class="band" id="destinations" aria-labelledby="destination-title">
+    <div class="section-title"><h2 id="destination-title">Where to go in China</h2></div>
+    <div class="destinations">
+      {destinations.map(([city,label,caption,href])=>
+        <a href={href}>
+          <Scenery city={city} card tile />
+          <span><strong>{label}</strong><small>{caption}</small></span>
+        </a>)}
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="itinerary-title">
+    <div class="section-title">
+      <h2 id="itinerary-title">Popular China itineraries</h2>
+      <a class="text-link" href="/itineraries/">All itineraries →</a>
+    </div>
+    <div class="route-grid">
+      {routes.filter(route=>guides.some(g=>g.data.slug===route.slug)).map(route=>
+        <a class="route-card" href={'/itineraries/'+route.slug+'/'}>
+          <div class="route-photo"><Scenery city={route.days === 10 ? "pit" : route.image} card wide /></div>
+          <span class="duration">{route.days} days</span>
+          <h3>{route.title}</h3>
+          <p>{route.description}</p>
+          <span class="route-link">{route.stops.map(([city])=>city).join(' · ')}<b aria-hidden="true">→</b></span>
+        </a>)}
+    </div>
+  </section>
+
+  <section class="band">
+    <h2>Three steps to a workable itinerary</h2>
+    <div class="steps">{steps.map(({title,categories},i)=><div>
+      <h3><span>0{i+1}</span> {title}</h3>
+      {categories.includes('guides') && <a href="/tools/china-trip-date-planner/">Holiday calendar and ticket releases</a>}
+      {categories.flatMap(category=>guides.filter(g=>!g.data.managed && g.data.category===category && !g.data.slug.endsWith("-trip-planner") && (category!=='itineraries'||g.data.slug==='first-time-china-10-day-itinerary'))).map(({data:d})=>
+        <a href={'/'+d.category+'/'+d.slug+'/'}>{d.h1}</a>)}
+    </div>)}</div>
+  </section>
+
+  {featured.length>0 && <section class="band">
+    <h2>Editor’s picks</h2>
+    <div class="steps">{featured.map(d=>d && <div><h3><a href={'/'+d.category+'/'+d.slug+'/'}>{d.title}</a></h3><p>{d.description}</p></div>)}</div>
+  </section>}
+  <section class="trust" aria-labelledby="standards">
+    <div class="section-title"><h2 id="standards">Why trust Explore China Trip?</h2><a class="text-link" href="/methodology/">Editorial methodology →</a></div>
+    <div class="trust-grid">
+      <div><h3>Check the source</h3><p>Each guide names the authority behind its rules and shows when we last checked them.</p></div>
+      <div><h3>See the assumptions</h3><p>Our free tools separate published rules from estimates so you can test a different ticket, date or route.</p></div>
+      <div><h3>Know who gets paid</h3><p>We disclose booking commissions and referral fees. You choose the provider and pay them directly.</p></div>
+    </div>
+  </section>
+
+  <section class="split">
+    <a href="/itineraries/first-time-china-10-day-itinerary/">
+      <span class="split-kicker">Self-guided</span>
+      <strong>Plan it yourself</strong>
+      <span>Follow our 10-day DIY route, real ticket checkpoints and booking rules.</span>
+      <span class="split-action">Read the 10-day route →</span>
+    </a>
+    {__INQUIRIES_OPEN__ ? <a href="/plan-your-trip/">
+      <span class="split-kicker">Introduction service</span>
+      <strong>Need local help?</strong>
+      <span>Get matched with 1–2 vetted English-speaking local specialists. Free, no obligation.</span>
+      <span class="split-action">Request an introduction →</span>
+    </a> : <a href="/tools/china-trip-cost-calculator/">
+      <span class="split-kicker">Trip budget</span>
+      <strong>What will it cost?</strong>
+      <span>Compare hotel, transport and daily costs for your group.</span>
+      <span class="split-action">Estimate your budget →</span>
+    </a>}
+  </section>
+  <p class="fine">Policy sources · <a href="https://www.nia.gov.cn/n741440/n741577/c1731205/content.html">Transit</a> · <a href="https://bn.china-embassy.gov.cn/eng/lsfws/qzsq/202612/t20261208_12075301.htm">Visa waivers</a> · <a href={hainan.source}>Hainan</a></p>
+</div></BaseLayout>

@@ -1,0 +1,29 @@
+---
+import { pairs } from '../lib/tools/city-pairs.json';
+import { compareTransfers } from '../lib/tools/rail-transfers';
+const rows = pairs.map((_, i) => compareTransfers(i, false, 'solo_light').result!);
+const recommended = rows.filter(r => r.verdict === 'TAKE_TRAIN');
+const short = rows.filter(r => r.train.segments.inTransitMins <= 300);
+const comparable = short.filter(r => r.flight.available);
+const faster = comparable.filter(r => r.train.doorToDoorMins < r.flight.doorToDoorMins);
+const closeCalls = comparable.filter(r =>
+  r.verdict === 'TAKE_TRAIN' && r.train.doorToDoorMins > r.flight.doorToDoorMins
+);
+const duration = (mins:number) => Math.floor(mins / 60) + 'h ' + String(mins % 60).padStart(2,'0') + 'm';
+---
+<section id="travel-times">
+  <h2>Compare all {rows.length} city pairs</h2>
+  <p>With the default city transfers and one traveler carrying light luggage, the calculator recommends rail on <strong>{recommended.length} of {rows.length}</strong> routes. It favors rail even when flying saves up to 30 minutes. The table stays fixed while you edit the calculator.</p>
+  <p>On {short.length} routes the train ride takes five hours or less. Of those, {short.length - comparable.length} have no nonstop flight estimate. Among the remaining {comparable.length} pairs, <strong>rail is faster door to door on {faster.length}</strong>.</p>
+  {closeCalls.length > 0 && <p>Flying saves {closeCalls.map(r =>
+    (r.train.doorToDoorMins - r.flight.doorToDoorMins) + ' minutes from ' + r.fromCityName + ' to ' + r.toCityName
+  ).join(' and ')}. Check your actual transfers on these close calls.</p>}
+  <table>
+    <thead><tr><th scope="col">City pair</th><th scope="col">Rail</th><th scope="col">Flight</th></tr></thead>
+    <tbody>{rows.map(r=><tr>
+      <th scope="row">{r.fromCityName} → {r.toCityName}</th>
+      <td>{duration(r.train.doorToDoorMins)}</td>
+      <td>{r.flight.available ? duration(r.flight.doorToDoorMins) : 'No estimate'}</td>
+    </tr>)}</tbody>
+  </table>
+</section>

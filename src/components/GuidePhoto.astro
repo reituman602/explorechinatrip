@@ -1,0 +1,22 @@
+---
+import photos from '../lib/guide-photos.json';
+interface Props { id: keyof typeof photos; caption: string }
+const { id, caption } = Astro.props;
+const photo = photos[id];
+const src = '/photos/' + id;
+---
+<figure>
+  <img src={src + '.webp'} srcset={src + '-sm.webp 400w, ' + src + '.webp ' + photo.width + 'w'}
+    sizes="(max-width: 800px) 94vw, 760px" width={photo.width} height={photo.height}
+    alt={photo.alt} loading="lazy" decoding="async" />
+  <figcaption><a href={'/methodology/#credit-'+id} aria-label={caption + '. Image source'}>{caption}</a></figcaption>
+</figure>
+<style>
+  figure{margin:2rem 0}
+  img{display:block;width:100%;height:auto;aspect-ratio:2.12;object-fit:cover;border-radius:4px}
+  img[src*="peace"]{object-position:50% 18%}
+  figcaption{margin-top:7px;font:italic 14px/1.5 Georgia,serif;color:var(--muted,#67655e)}
+  figcaption a{display:inline-block;color:inherit;text-decoration:none;border:0}
+  figcaption a:hover,figcaption a:focus-visible{text-decoration:underline}
+  @media(max-width:600px){img{aspect-ratio:1.72}}
+</style>

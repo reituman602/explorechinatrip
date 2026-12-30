@@ -1,0 +1,5 @@
+---
+interface Props { date:string }
+const { date } = Astro.props;
+---
+<a class="badge" href="/methodology/">✓ Reviewed <time datetime={date}>{date}</time></a>

@@ -1,0 +1,86 @@
+---
+import '../styles/global.css';
+import ShareMenu from '../components/ShareMenu.astro';
+import { sections } from '../lib/sections';
+interface Props { title: string; description: string; schema?: Record<string, unknown>; noindex?: boolean; }
+const {title,description,schema,noindex = false} = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const home = Astro.site!.href;
+const mark = '/mark.svg?v=mountains';
+const nav = [
+  ['Visas','/visa/'], ['Tools','/#tools'], ['Itineraries','/itineraries/'],
+  ['Guides','/guides/'], ['Compare','/compare/']
+];
+
+const parts = Astro.url.pathname.split('/').filter(Boolean);
+const section = parts.length === 2 && sections[parts[0] as keyof typeof sections];
+const card = new URL('/og/' + (parts[0] === '404' || parts[0] === '404.html' ? '404' : parts.at(-1) || 'home') + '.png', home).href;
+const graph = [
+  {'@type':'Organization','@id':home+'methodology/#org', name:'Explore China Trip', url:home},
+  {'@type':'BreadcrumbList', itemListElement:[
+    {'@type':'ListItem',position:1,name:'Home',item:home},
+    ...(section?[{'@type':'ListItem',position:2,name:section.label,item:home+parts[0]+'/'}]:[]),
+    ...(url===home?[]:[{'@type':'ListItem',position:section?3:2,name:title,item:url}])]},
+  ...(schema?[{url,image:card,...schema}]:[])
+];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>{title.length + ' | Explore China Trip'.length <= 70 ? title + ' | Explore China Trip' : title}</title>
+  <meta name="description" content={description}/>
+  {noindex ? <meta name="robots" content="noindex, follow"/> : <link rel="canonical" href={url}/>}
+
+  <meta property="og:type" content={schema?.['@type']==='Article'?'article':'website'}/>
+  <meta property="og:site_name" content="Explore China Trip"/>
+  <meta property="og:image:type" content="image/png"/>
+  <meta property="og:image" content={card}/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content={title}/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content={title}/>
+  <meta name="twitter:description" content={description}/>
+  <meta name="twitter:image:alt" content={title}/>
+  <meta name="twitter:image" content={card}/>
+  <meta property="og:title" content={title}/>
+  <meta property="og:description" content={description}/>
+  {!noindex && <meta property="og:url" content={url}/>}
+  <link rel="icon" type="image/svg+xml" sizes="any" href={mark}/>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org','@graph':graph}).replaceAll('<','\\u003c')}/>
+</head>
+<body data-metrics-path={parts[0]?.startsWith("404") ? undefined : Astro.url.pathname}>
+  <a class="skip" href="#main">Skip to content</a>
+  <header><div class="wrap bar">
+    <a class="brand" href="/"><img src={mark} alt="" width="38" height="38"/>Explore China Trip</a>
+    <nav aria-label="Main">{nav.map(([label,path])=><a href={path} aria-current={Astro.url.pathname===path?'page':Astro.url.pathname.startsWith(path==='/#tools'?'/tools/':path)?'location':undefined}>{label}</a>)}</nav>
+    <div class="bar-actions">
+    <a class="plan" href={__INQUIRIES_OPEN__ ? "/plan-your-trip/" : "/itineraries/"}>{__INQUIRIES_OPEN__ ? "Plan Your Trip" : "Find a route"} <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+    {!noindex && <ShareMenu url={url} title={title} tool={['240-hour-transit-without-visa','china-trip-date-planner'].includes(parts.at(-1) || '')}/>}
+    </div>
+  </div></header>
+  <main id="main"><slot/></main>
+  <footer>
+    <div class="wrap footer-links">
+      <div class="footer-row">
+        <strong>Explore China Trip</strong>
+        <a href="/#tools">All tools &amp; guides</a>
+        {Object.entries(sections).map(([key, section]) => <a href={'/'+key+'/'}>{section.label}</a>)}
+      </div>
+      <div class="footer-row">
+        <a href="/methodology/">Methodology &amp; disclosures</a>
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/terms/">Terms</a>
+        <a href="https://en.nia.gov.cn/n147418/n147463/c183412/content.html">Immigration authority ↗</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    import { startMetrics } from '../lib/metrics';
+    const path = document.body.dataset.metricsPath;
+    if (path) startMetrics(path, import.meta.env.PUBLIC_PLAUSIBLE_ENABLED === 'true');
+  </script>
+</body>
+</html>

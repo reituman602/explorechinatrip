@@ -1,0 +1,97 @@
+---
+interface Props { url: string; title: string; tool: boolean }
+const {url,title,tool} = Astro.props;
+const link = encodeURIComponent(url);
+const text = encodeURIComponent(title);
+const channels = [
+  ['WhatsApp', 'https://wa.me/?text='+text+'%20'+link],
+  ['Facebook', 'https://www.facebook.com/sharer/sharer.php?u='+link],
+  ['X', 'https://twitter.com/intent/tweet?text='+text+'&url='+link],
+  ['Reddit', 'https://www.reddit.com/submit?url='+link+'&title='+text],
+];
+---
+<details class="share" data-page-url={url} data-page-title={title}>
+  <summary aria-label="Share this page" title="Share this page">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+      <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+      <path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/>
+    </svg>
+    <span>Share</span>
+  </summary>
+  <div class="panel">
+    <strong>Share this page</strong>
+    {tool && <p>Only the page link is shared. Use the tool’s copy button to include your plan.</p>}
+    {channels.map(([name,href])=><a href={href} target="_blank" rel="noopener noreferrer">{name}<span aria-hidden="true">↗</span></a>)}
+    <button type="button" data-native hidden>More options…</button>
+    <button type="button" data-copy>Copy link</button>
+    <input aria-label="Page link" readonly value={url} hidden/>
+    <span role="status"></span>
+  </div>
+</details>
+<script>
+  const share = document.querySelector<HTMLDetailsElement>('details.share');
+  if (share) {
+    const url = share.dataset.pageUrl!;
+    const title = share.dataset.pageTitle!;
+    const status = share.querySelector('[role="status"]')!;
+    const fallback = share.querySelector('input')!;
+    const native = share.querySelector<HTMLButtonElement>('[data-native]')!;
+    const manual = () => {
+      fallback.hidden = false;
+      fallback.select();
+      status.textContent = 'Select and copy this link.';
+    };
+    share.addEventListener('toggle', () => {
+      status.textContent = '';
+      fallback.hidden = true;
+    });
+    if (typeof navigator.share === 'function') {
+      native.hidden = false;
+      native.onclick = async () => {
+        try { await navigator.share({title,url}); }
+        catch (error) { if (!(error instanceof DOMException && error.name === 'AbortError')) manual(); }
+      };
+    }
+    share.querySelector<HTMLButtonElement>('[data-copy]')!.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(url);
+        status.textContent = 'Link copied';
+      } catch { manual(); }
+    };
+    document.addEventListener('click', e => {
+      if (share.open && !e.composedPath().includes(share)) share.open = false;
+    });
+    document.addEventListener('keydown', e => {
+      if (share.open && e.key === 'Escape') {
+        share.open = false;
+        share.querySelector('summary')!.focus();
+      }
+    });
+    share.addEventListener('focusout', e => {
+      if (e.relatedTarget instanceof Node && !share.contains(e.relatedTarget)) share.open = false;
+    });
+  }
+</script>
+<style>
+  .share { position: relative; }
+  summary { display:flex; align-items:center; justify-content:center; gap:7px; min-height:40px; min-width:38px; cursor:pointer; list-style:none; color:var(--ink); }
+  summary::-webkit-details-marker { display:none; }
+  summary:hover, .share[open] summary { color:var(--rust); }
+  summary:focus-visible { outline:2px solid var(--rust); outline-offset:2px; }
+  .panel {
+    position:absolute; top:calc(100% + 9px); right:0; z-index:100;
+    width:min(270px,90vw); background:var(--paper); border:1px solid var(--line);
+    box-shadow:0 12px 30px #19191117; padding:16px 20px; border-radius:6px;
+    max-height:75vh; overflow:auto;
+  }
+  .panel strong { display:block; font:600 21px/1.25 var(--serif); margin-bottom:10px; }
+  .panel p, [role=status] { font-size:13px; color:var(--muted); line-height:1.45; }
+  .panel p { margin-bottom:10px; }
+  .panel a { border-top:1px solid var(--line); display:flex; justify-content:space-between; padding:10px 0; }
+  .panel a span { color:var(--rust); }
+  .panel button, input { width:100%; margin-top:8px; }
+  .panel [hidden] { display:none; }
+  .panel [data-native] { color:var(--ink)!important; background:transparent; border-color:var(--line); }
+  [role=status]:not(:empty) { display:block; text-align:center; margin-top:8px; }
+  @media(max-width:980px){ summary span { display:none; } }
+</style>

@@ -1,0 +1,21 @@
+---
+import rules from '../lib/twov/rules.2026-08-20.json';
+import hainan from '../lib/twov/hainan.json';
+import regions from '../lib/twov/regions.json';
+interface Props { program: 'twov57' | 'unilateral30d' | 'hainan' }
+const {program} = Astro.props;
+const codes = program === 'hainan' ? hainan.codes : program === 'twov57' ? rules.countries.twov57 : rules.countries.unilateral30d.codes;
+const names = codes.map(code => regions[code as keyof typeof regions]).sort((a,b)=>a.localeCompare(b,'en'));
+if (names.some(name => !name) || new Set(names).size !== codes.length) throw new Error('Check passport data for ' + program);
+---
+<details open={program==='unilateral30d'}>
+  <summary>{names.length} eligible passports · {({twov57:'240-hour transit',unilateral30d:'Unilateral entry',hainan:'Hainan'})[program]}</summary>
+  <ul>{names.map(name=><li>{name}</li>)}</ul>
+</details>
+<style>
+  details{padding:1rem 1.25rem;border:1px solid var(--line);border-radius:14px;margin:1.25rem 0}
+  summary{cursor:pointer;font-weight:650}
+  ul{columns:3;list-style:none;padding:0;font-size:.94rem}
+  ul li{break-inside:avoid;margin:0 0 .4rem}
+  @media(max-width:650px){ul{columns:2}}
+</style>

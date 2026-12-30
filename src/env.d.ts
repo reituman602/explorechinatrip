@@ -1,6 +1,9 @@
 /// <reference types="astro/client" />
 /// <reference types="@cloudflare/workers-types" />
 
+declare const __INQUIRIES_OPEN__: boolean;
+declare const __PARTNERS__: Record<import('./lib/affiliate').AffiliatePartner, boolean>;
+
 type RuntimeEnv = {
   DB: D1Database;
   PUBLIC_SITE_URL: string;
@@ -10,7 +13,7 @@ type RuntimeEnv = {
   TELEGRAM_BOT_TOKEN: string;
   TELEGRAM_ADMIN_CHAT_ID: string;
 };
-
+type CloudflareRuntime = import('@astrojs/cloudflare').Runtime<RuntimeEnv>;
 declare namespace App {
-  interface Locals extends import('@astrojs/cloudflare').Runtime<RuntimeEnv> {}
+  interface Locals extends CloudflareRuntime {}
 }

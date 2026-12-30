@@ -1,0 +1,68 @@
+{
+  "heading": "Plan your trip",
+  "accent": "China",
+  "lede": "Find out if you need a visa, when to book train tickets and how much to budget for your route.",
+  "cta": "Check visa options",
+  "href": "/visa/china-visa-free-countries/",
+  "views": [
+    [
+      "shanghai",
+      "Pudong, Shanghai"
+    ],
+    [
+      "chongqing",
+      "Hongyadong, Chongqing"
+    ],
+    [
+      "beijing",
+      "Mutianyu, Beijing"
+    ],
+    [
+      "zhangjiajie",
+      "Zhangjiajie, Hunan"
+    ],
+    [
+      "chengdu",
+      "Panda Base, Chengdu"
+    ]
+  ],
+  "destinations": [
+    [
+      "chongqing",
+      "Chongqing",
+      "River lights & hillside streets",
+      "/guides/chongqing-trip-planner/"
+    ],
+    [
+      "shanghai",
+      "Shanghai",
+      "The Bund & the Huangpu River",
+      "/guides/shanghai-trip-planner/"
+    ],
+    [
+      "beijing",
+      "Beijing",
+      "The Great Wall at Mutianyu",
+      "/compare/mutianyu-great-wall-tour-cost/"
+    ],
+    [
+      "zhangjiajie",
+      "Zhangjiajie",
+      "Sandstone pillars & forest trails",
+      "/guides/zhangjiajie-trip-planner/"
+    ],
+    [
+      "chengdu",
+      "Chengdu",
+      "Giant pandas & Sichuan food",
+      "/guides/chengdu-trip-planner/"
+    ],
+    [
+      "xian",
+      "Xi’an",
+      "Terracotta Warriors & city walls",
+      "/itineraries/first-time-china-10-day-itinerary/#days-57--xian-three-nights"
+    ]
+  ],
+  "featured": []
+}

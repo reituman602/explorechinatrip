@@ -1,0 +1,80 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {library} from '../../lib/library';
+import photos from '../../lib/photos.json';
+import Scenery from '../../components/Scenery.astro';
+import {routes} from '../../lib/itineraries';
+import RouteOverview from '../../components/RouteOverview.astro';
+import VerifiedBadge from '../../components/VerifiedBadge.astro';
+import CustomTripBanner from '../../components/CustomTripBanner.astro';
+import AffiliateDisclosure from '../../components/AffiliateDisclosure.astro';
+import { editor } from '../../lib/editor';
+
+export async function getStaticPaths() {
+  return (await getCollection('guides')).map(entry => ({
+    params:{category:entry.data.category,slug:entry.data.slug},props:{entry}
+  }));
+}
+interface Props {entry: CollectionEntry<'guides'>}
+const {entry} = Astro.props;
+const {Content} = await render(entry);
+const d = entry.data;
+const verifiedMonth = new Date(d.verifiedDate).toLocaleDateString('en-US', {
+  month: 'short', year: 'numeric', timeZone: 'UTC'
+});
+const collapsible = d.officialSources.length > 3;
+const SourceContainer = collapsible ? 'details' : 'div';
+const hasOverview=d.category==='itineraries' && routes.some(r=>r.slug===d.slug);
+const city = (['chongqing','chengdu','zhangjiajie','shanghai'] as const).find(city=>d.slug===city+'-trip-planner');
+const embeds = import.meta.glob<AstroComponentFactory>('../../components/embeds/*.astro',{eager:true,import:'default'});
+const Tool = embeds['../../components/embeds/'+d.embeddedTool+'.astro'];
+if (d.embeddedTool!=='none' && !Tool) throw new Error('Missing tool for '+entry.id);
+if (d.verifiedDate!==d.dateModified) throw new Error('Review dates differ for '+entry.id);
+const partner = d.pageMonetizationMode==='affiliate_only' && d.primaryAffiliate!=='none' ? d.primaryAffiliate : null;
+const org = {'@id':'https://explorechinatrip.com/methodology/#org'};
+---
+<BaseLayout title={d.title} description={d.description} schema={{'@type':d.schemaType,headline:d.h1,description:d.description,datePublished:d.datePublished,dateModified:d.dateModified,author:editor ?? org,publisher:org,citation:d.officialSources.map(s=>s.url)}}>
+  <article class="article">
+    <div class="meta"><span class="eyebrow">{d.category}</span><VerifiedBadge date={d.verifiedDate}/></div>
+    <h1>{d.h1}</h1>
+    <p class="lede">{d.quickAnswer}</p>
+    {editor && <p class="fine">By <a href="/methodology/#editor">{editor.name}</a></p>}
+    {d.contributor && <p class="badge">Local contributor · {d.contributor.name}, {d.contributor.role}, {d.contributor.location}</p>}
+    {d.cover && !hasOverview && <figure class="trip-overview" data-cover={d.cover}><Scenery city={d.cover} />
+      <figcaption class="fine"><a href={'/methodology/#'+library[d.cover].credit}>{library[d.cover].author} · {library[d.cover].license}</a></figcaption>
+    </figure>}
+    {hasOverview && <RouteOverview slug={d.slug} cover={d.cover}/>}
+    {!d.cover && city && <figure class="trip-overview">
+      <Scenery city={city}/>
+      <figcaption class="fine"><a href={'/methodology/#photo-'+city}>{photos[city].city} · {photos[city].author}, {photos[city].license}</a></figcaption>
+    </figure>}
+    {Tool && <Tool enableAiralo={partner==='airalo' && __PARTNERS__.airalo} enableTrip={d.pageMonetizationMode==='contextual_trigger' && d.embeddedTool==='train_vs_flight' && d.primaryAffiliate==='trip' && __PARTNERS__.trip} contextual={d.pageMonetizationMode==='contextual_trigger'}/>}
+    {partner && (__PARTNERS__[partner] || (d.secondaryAffiliate && __PARTNERS__[d.secondaryAffiliate])) && <AffiliateDisclosure/>}
+    <div class="prose">
+      <Content/>
+      {d.faqs.length > 0 && <section><h2>{d.faqHeading ?? 'Questions travelers ask'}</h2>
+        {d.faqs.map(f => <div><h3>{f.question}</h3><p>{f.answer}</p></div>)}
+      </section>}
+      {d.changelog.length > 0 && <section><h2>What changed</h2>
+        <ul>{d.changelog.map(c => <li><time datetime={c.date}>{c.date}</time> · {c.note}</li>)}</ul>
+      </section>}
+    </div>
+    {__INQUIRIES_OPEN__ && d.pageMonetizationMode==='inquiry_only' && <CustomTripBanner/>}
+    <section class="sources">
+      <div class="sources-heading">
+        <h2>Sources &amp; verification</h2>
+        <span>Last verified <time datetime={d.verifiedDate}>{verifiedMonth}</time></span>
+      </div>
+      <SourceContainer>
+        {collapsible && <summary><span class="show-sources">View all</span><span class="hide-sources">Hide</span> {d.officialSources.length} official sources</summary>}
+        <ul>
+          {d.officialSources.map(s => (
+            <li><a href={s.url}>{s.title}<span aria-hidden="true">&nbsp;↗</span></a> · {s.agency}</li>
+          ))}
+        </ul>
+      </SourceContainer>
+    </section>
+  </article>
+</BaseLayout>

@@ -22,6 +22,8 @@ const contributorSchema = z.object({
 const guides = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/guides' }),
   schema: z.object({
+    managed: z.boolean().default(false),
+    cover: z.string().optional(),
     title: z.string().min(10),
     description: z.string().min(40).max(165),
     h1: z.string().min(10),
@@ -36,15 +38,17 @@ const guides = defineCollection({
     dateModified: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
     nextReviewDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
     officialSources: z.array(officialSourceSchema).min(1),
+    secondaryAffiliate: z.enum(['klook', 'viator']).optional(),
     primaryAffiliate: z.enum(['none', 'trip', 'viator', 'gyg', 'airalo', 'travelpayouts']),
     pageMonetizationMode: z
       .enum(['affiliate_only', 'inquiry_only', 'contextual_trigger', 'none'])
       .default('affiliate_only'),
     embeddedTool: z
-      .enum(['none', 'twov_checker', 'payment_fee', 'esim_readiness', 'train_vs_flight'])
+      .enum(['none', 'twov_checker', 'payment_fee', 'esim_readiness', 'train_vs_flight', 'quote_comparison'])
       .default('none'),
     contributor: contributorSchema.optional(),
     schemaType: z.enum(['Article', 'ItemList']).default('Article'),
+    faqHeading: z.string().optional(),
     faqs: z.array(faqSchema).default([]),
     changelog: z
       .array(

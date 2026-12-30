@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { roomBenchmarks } from '../../lib/tools/trip-budget';
+import TripBudget from '../../components/TripBudget';
+import VerifiedBadge from '../../components/VerifiedBadge.astro';
+---
+<BaseLayout title="China trip cost calculator for 7, 9, 10 or 14 days"
+  description="Build a budget in yuan from actual hotel, ticket and transport prices. Compare costs per room, per person and for your whole party."
+  schema={{'@type':'WebApplication',name:'China trip cost calculator',applicationCategory:'TravelApplication',operatingSystem:'Any',offers:{'@type':'Offer',price:'0',priceCurrency:'CNY'}}}>
+  <article class="article">
+    <div class="meta"><span class="eyebrow">Planning tools</span><VerifiedBadge date="2026-12-28"/></div>
+    <h1>China trip cost calculator</h1>
+    <p class="lede">What will your trip cost? Start with the tickets you can price today, then fill in rooms, meals and transfers as you get quotes.</p>
+    <TripBudget client:idle/>
+    <noscript>Enable JavaScript to edit this example. Two standard Mutianyu admissions with return shuttles and cable cars total CNY 390.</noscript>
+    <div class="prose">
+      <h2 id="price-notes">What can you price before you have dates?</h2>
+      <p>The <a href="https://whlyj.beijing.gov.cn/zwgk/zxgs/tjxx/202507/P020250729573817391800.pdf#page=87">Beijing tourism statistics report, page 87</a> gives 2024 averages by hotel star rating. Our three plan names are labels for comparison. These historical figures cannot predict availability, a holiday surcharge or what you will pay in Shanghai or Xi’an.</p>
+      <table>
+        <thead><tr><th>Plan</th><th>Beijing room sample</th><th>Nine nights, one room</th></tr></thead>
+        <tbody>{roomBenchmarks.map(b=><tr><td>{b.name}</td><td>{b.stars} stars · ¥{b.room}</td><td>¥{(Number(b.room)*9).toFixed(2)}</td></tr>)}</tbody>
+      </table>
+      <p>For a multi-city route, add the full hotel bills including taxes and divide by the total number of room nights. If you change the number of rooms midway, enter 1 room and divide the combined hotel bill by nights away.</p>
+      <p>For two adults in Beijing in April, add ¥120 for <a href="https://ticket.dpm.org.cn/">Palace Museum</a> main admission to the initial ¥390 wall example. That gives ¥510 for two outings before city transfers or meals. November through March the same calculation is ¥470. Add <a href="https://www.panda.org.cn/en/service/ticket/">Chengdu Panda Base</a> only if your route includes Chengdu.</p>
+      <p>Two useful checks on scale come from specific trips and menus. A <a href="https://www.wuhan.gov.cn/hdjl/rdhy/202612/t20261210_2892251.shtml">December 2026 rail report</a> cited ¥598 for second class on G2 from Shanghai Hongqiao to Beijing South on December 9. A <a href="https://english.shanghai.gov.cn/en-GlobalTasteinShanghai2026-LocalFlavors/20261203/580235af55c2467da14e18e48930dabe.html">Shanghai noodle guide</a> listed bowls at ¥27–57. Check your own train and menu before using either figure. One bowl covers only part of a day’s food.</p>
+      <h2>Compare two quotes fairly</h2>
+      <p>For two people sharing a room on a ten-day trip, count nine room nights and twenty person-days of meals. Add each intercity fare once per person. Enter the total for a private car just once, even when everyone rides together.</p>
+      <p>At <a href="/compare/mutianyu-great-wall-tour-cost/">Mutianyu</a>, the standard admission, return shuttle and enclosed cable car add up to CNY 195 per adult. If a quote covers all three, exclude the ticket line before adding the group price. The shuttle does not get you from Beijing to the wall.</p>
+      <h2>What else belongs in the total?</h2>
+      <p>International flights, insurance, entry documents and any costs outside the listed categories are excluded unless you include them in Other costs. Use the same currency throughout. Check fares on <a href="https://www.12306.cn/en/">China Railway</a> and compare <a href="/compare/china-hotels-for-foreigners/">room and cancellation terms</a> for your dates.</p>
+      <p><a href="/itineraries/">Compare route lengths</a> or <a href="/tools/china-trip-date-planner/">check for holiday pressure</a> before deciding how many rooms and nights to reserve.</p>
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,65 @@
+{
+  "beijing": {
+    "city": "Beijing",
+    "author": "Velatrix",
+    "license": "CC0",
+    "alt": "The Great Wall winding past a watchtower and up the wooded ridge at Mutianyu",
+    "source": "https://commons.wikimedia.org/wiki/File:Great_Wall_of_China_July_2006.JPG",
+    "width": 1000,
+    "height": 748
+  },
+  "xian": {
+    "city": "Xi’an",
+    "author": "Tgasrio",
+    "license": "CC0",
+    "alt": "The illuminated Bell Tower in Xi’an at night",
+    "source": "https://commons.wikimedia.org/wiki/File%3ABell_tower%2C_xian.jpg",
+    "width": 1000,
+    "height": 600
+  },
+  "shanghai": {
+    "city": "Shanghai",
+    "author": "Adi Constantin",
+    "license": "CC0",
+    "alt": "The Shanghai skyline at dusk across the Huangpu River",
+    "source": "https://commons.wikimedia.org/wiki/File%3AShanghai_skyline_unsplash.jpg",
+    "width": 1000,
+    "height": 563
+  },
+  "guilin": {
+    "city": "Guilin",
+    "author": "PxHere #1322937",
+    "license": "CC0",
+    "alt": "A raft between limestone peaks and their reflections on the Li River in Yangshuo",
+    "source": "https://pxhere.com/en/photo/1322937",
+    "width": 1000,
+    "height": 670
+  },
+  "chengdu": {
+    "city": "Chengdu",
+    "author": "David Castor",
+    "license": "Public domain",
+    "alt": "A young giant panda among bamboo at the Chengdu Research Base",
+    "source": "https://commons.wikimedia.org/wiki/File:Young_Chengdu_panda.jpg",
+    "width": 667,
+    "height": 1000
+  },
+  "zhangjiajie": {
+    "city": "Zhangjiajie",
+    "author": "Hippopx",
+    "license": "Public domain",
+    "alt": "A tree-topped sandstone pillar framed by forest in Zhangjiajie",
+    "source": "https://www.hippopx.com/en/free-photo-tlvwi",
+    "width": 910,
+    "height": 513
+  },
+  "chongqing": {
+    "city": "Chongqing",
+    "author": "Hippopx",
+    "license": "Public domain",
+    "alt": "Lanterns and tiered riverside buildings at Hongyadong in Chongqing",
+    "source": "https://www.hippopx.com/en/free-photo-atjrk",
+    "width": 910,
+    "height": 607
+  }
+}

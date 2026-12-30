@@ -1,17 +1,12 @@
 name = "explorechinatrip"
-compatibility_date = "2026-12-01"
+compatibility_date = "2026-01-14"
 compatibility_flags = ["nodejs_compat"]
 pages_build_output_dir = "./dist"
 
-[[d1_databases]]
-binding = "DB"
-database_name = "explorechinatrip-db"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
-migrations_dir = "migrations"
-
+# For introductions, add the [[d1_databases]] block from docs/LAUNCH-v2.8.md.
 [vars]
 PUBLIC_SITE_URL = "https://explorechinatrip.com"
-PUBLIC_TURNSTILE_SITE_KEY = "REPLACE_WITH_TURNSTILE_SITE_KEY"
+# Only open introductions require PUBLIC_TURNSTILE_SITE_KEY at build time.
 
 # Configure secrets in Cloudflare Pages Dashboard -> Settings -> Environment variables
 # (and locally in .dev.vars which is gitignored):

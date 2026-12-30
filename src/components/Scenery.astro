@@ -1,0 +1,11 @@
+---
+import {library} from '../lib/library';
+interface Props { city: string; card?: boolean; wide?: boolean; tile?: boolean }
+const { city, card = false, wide = false, tile = false } = Astro.props;
+const photo = library[city];
+const base = '/photos/' + city;
+---
+<img class="scenery" src={base+'.webp'}
+  srcset={base+'-sm.webp 400w, '+base+'.webp '+photo.width+'w'}
+  sizes={tile ? '(max-width: 760px) 45vw, (max-width: 1280px) 30vw, 385px' : wide ? '(max-width: 760px) 92vw, (max-width:1280px) 46vw, 580px' : card?'(max-width: 760px) 91vw, (max-width: 1250px) 30vw, 375px':'(max-width: 880px) 91vw, 800px'}
+  width={photo.width} height={photo.height} alt={photo.alt} loading={card ? "lazy" : "eager"} fetchpriority={card ? "auto" : "high"} decoding="async" />

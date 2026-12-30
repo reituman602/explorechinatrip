@@ -1,0 +1,102 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { routes } from '../../lib/itineraries';
+import Scenery from '../../components/Scenery.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { sections } from '../../lib/sections';
+
+export async function getStaticPaths() {
+  const guides = await getCollection('guides');
+  return Object.entries(sections).map(([category, section]) => {
+    const entries = guides.filter(({ data }) => data.category === category)
+      .sort((a,b) => a.id.localeCompare(b.id));
+    if (!entries.length) throw new Error('Empty category: ' + category);
+    return { params: { category }, props: { section, entries } };
+  });
+}
+
+interface Props {
+  section: (typeof sections)[keyof typeof sections];
+  entries: CollectionEntry<'guides'>[];
+}
+const { section, entries } = Astro.props;
+const tradeoffs:Record<number,string>={7:'One hotel change. Fly home from Xi’an or allow time to double back.',9:'Keep a second park day for fog and check the flight out of Zhangjiajie.',10:'Choose this for a first trip with a Shanghai finish and spare time in Xi’an.',14:'Allow two extra moves for the Li River and three nights in Guangxi.'};
+const category = entries[0].data.category;
+const choices = {
+  visa: {
+    question: 'Which document will you present?',
+    advice: 'Check each passport before comparing flights. For a stopover, use the last place before mainland China and the first place after it. Recheck both if the airline changes a connection.',
+    links: [['US passport', '/visa/us-citizens-china/'], ['Other passports', '/visa/china-visa-free-countries/'], ['Test a stopover', '/visa/240-hour-transit-without-visa/']],
+  },
+  guides: {
+    question: 'When do you leave?',
+    advice: 'Before booking, check dates and rail connections. While you still have your home number, test your wallet and carrier settings. Before boarding, save tickets and hotel addresses offline.',
+    links: [['Before booking', '/tools/china-trip-date-planner/'], ['Phone setup', '/guides/china-esim-vpn/'], ['At checkout', '/guides/china-payment-apps/']],
+  },
+  compare: {
+    question: 'What could change the final bill?',
+    advice: 'Match the date, group size and cancellation terms. Separate per-person charges from shared costs. A car quote may exclude admission, while a room rate may cover fewer guests than you expect.',
+    links: [['Check a room', '/compare/china-hotels-for-foreigners/'], ['Compare driver quotes', '/compare/china-private-guide-driver-cost/'], ['Build a budget', '/tools/china-trip-cost-calculator/']],
+  },
+  itineraries: {
+    question: 'How often do you want to change hotels?',
+    advice: 'Allow three hotel changes for the nine-day mountain route if you move from Wulingyuan into town. The ten-day route adds Shanghai to Beijing and Xi’an. With two weeks, decide whether two extra moves are worth a full day in Yangshuo. Start with your flight home and work backward.',
+    links: routes.map(r => [r.days + ' days · ' + r.stops.map(([city]) => city).join(' → '), '/itineraries/' + r.slug + '/']),
+  },
+}[category];
+const routeFor = (slug: string) => routes.find(r => r.slug === slug);
+const list = category === 'itineraries' ? [...entries].sort((a,b) =>
+  (routeFor(a.data.slug)?.days ?? 0) - (routeFor(b.data.slug)?.days ?? 0)) : entries;
+---
+<BaseLayout title={section.title} description={section.intro} schema={{'@type':'CollectionPage', name:section.title}}>
+  <article class="article">
+    <a class="eyebrow" href="/">Explore China Trip</a>
+    <h1>{section.title}</h1>
+    <p class="lede">{section.intro}</p>
+    <section class="guide-choice">
+      <h2>{choices.question}</h2>
+      <p>{choices.advice}</p>
+      <div>{choices.links.map(([label,href])=><a href={href}>{label} →</a>)}</div>
+    </section>
+    {category==='itineraries' && <section class="chooser">
+      <h2>Which route fits your trip?</h2>
+      <table>
+        <thead><tr><th>Route</th><th>Overnight stops</th><th>What to plan around</th></tr></thead>
+        <tbody>{routes.map(r=><tr>
+          <th scope="row"><a href={'/itineraries/'+r.slug+'/'}>{r.days} days</a></th>
+          <td>{r.stops.map(([city])=>city).join(' → ')}</td>
+          <td>{tradeoffs[r.days]}</td>
+        </tr>)}</tbody>
+      </table>
+    </section>}
+    <ul class="directory">
+      {list.map(({data}) => <li>
+        <a href={'/'+data.category+'/'+data.slug+'/'}>
+          {data.cover ? <Scenery city={data.cover} card/> : routeFor(data.slug) && <Scenery city={routeFor(data.slug)!.image} card/>}
+          <h2>{data.h1}</h2>
+          <p>{data.description}</p>
+        </a>
+      </li>)}
+    </ul>
+    <a href={section.next[1]}>{section.next[0]} →</a>
+  </article>
+</BaseLayout>
+
+<style>
+  .chooser table{width:100%;border-collapse:collapse;font-size:clamp(14px,2vw,16px)}
+  .chooser th,.chooser td{border-bottom:1px solid var(--line);padding:12px 8px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+  .chooser th[scope]{white-space:nowrap}
+  .chooser td:nth-child(2){width:34%}
+  .guide-choice{background:var(--pale);margin:28px 0;padding:clamp(18px,4vw,30px);border-radius:15px}
+  .guide-choice h2{font-size:28px;margin:0 0 10px}
+  .guide-choice div{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:16px;font-weight:600;font-size:15px}
+  .directory :global(img){width:100%;aspect-ratio:3.3;margin:0 0 17px;border-radius:12px}
+  @media(max-width:540px){.directory :global(img){aspect-ratio:1.8}}
+  .eyebrow, .directory a { text-decoration:none }
+  .directory { margin:32px 0; border-top:1px solid var(--line); list-style:none; padding:0 }
+  .directory a { position:relative; display:block; padding:24px 36px 24px 0; border-bottom:1px solid var(--line) }
+  .directory a::after { content:'→'; position:absolute; top:19px; right:3px; font-size:24px }
+  .directory h2 { font-size:clamp(24px, 3vw, 30px); margin:0 0 9px }
+  .directory a:hover h2 { color:var(--rust) }
+  .directory p { font-size:16px; color:var(--body) }
+</style>

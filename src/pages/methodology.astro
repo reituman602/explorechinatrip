@@ -1,0 +1,51 @@
+---
+import { editor } from '../lib/editor';
+import guidePhotos from '../lib/guide-photos.json';
+import {library} from '../lib/library';
+import photos from '../lib/photos.json';
+import { getCollection } from 'astro:content';
+const contributions = (await getCollection('guides')).filter(entry => entry.data.contributor);
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Our editorial standards and funding" description="How Explore China Trip reviews entry policies, labels estimates, corrects mistakes and funds independent travel guidance.">
+<article class="article prose">
+  <span class="eyebrow">Methodology</span>
+  <h1>Who checks the advice?</h1>
+  <p class="lede">Explore China Trip is an independent planning desk. A calculator result cannot authorize entry or reserve a ticket.</p>
+  <h2>Editorial responsibility</h2>
+  <section id="editor">
+    {editor ? <>
+      <h3>{editor.name} · Responsible editor</h3>
+      <p>{editor.description}</p>
+      {editor.sameAs && <a href={editor.sameAs[0]}>Editor profile ↗</a>}
+    </> : <p>The Explore China Trip editorial desk is responsible for the guides and the rules behind the calculators. Send corrections to <a href="mailto:editor@explorechinatrip.com">the editorial desk</a>.</p>}
+  </section>
+  <p>We check government notices against their effective dates, distinguish national rules from local exceptions and link to the issuing authority. A review date records an editorial check. Travel times are planning estimates and prices require dated, comparable quotes.</p>
+  <h2>How to read a budget</h2>
+  <p>We distinguish published ticket prices from prices you enter yourself. An admission subtotal excludes your ride to the venue unless the source explicitly includes transport. We keep unconfirmed hotel, driver and guide quotes out of published totals.</p>
+  <h2>When two sources disagree</h2>
+  <p>Take your passport type, exact flight sequence and intended stops to the <a href="https://en.nia.gov.cn/n147418/n147468/c194788/content.html">National Immigration Administration’s 12367 hotline</a>. Check boarding documents separately with the operating airline. For tickets, the operator’s live inventory takes precedence over a reminder.</p>
+  <h2>Corrections within 48 hours</h2>
+  <p>Email <a href="mailto:editor@explorechinatrip.com">editor@explorechinatrip.com</a> with the page address and official evidence, omitting personal documents. We will review reports and correct confirmed errors within 48 hours. Substantive edits update both the review and modification dates.</p>
+  <h2>Local evidence and funding</h2>
+  <p>Local operators may supply licensed photos, receipts, pickup notes and quotes. We identify contributors by name, role and location when their material appears. Contributors cannot buy a verdict.</p>
+  <p>We may earn commissions from clearly disclosed booking links. For referrals we may receive a fee from an operator. You contract and pay directly with that operator. We do not sell trips or collect travel payments.</p>
+  {contributions.length > 0 && <section><h3>Local contributors</h3>
+    {contributions.map(({data}) => <p>{data.contributor?.name}, {data.contributor?.role} in {data.contributor?.location} · <a href={'/'+data.category+'/'+data.slug+'/'}>{data.h1}</a></p>)}
+  </section>}
+  <h2 id="referrals">How referrals work</h2>
+  {__INQUIRIES_OPEN__ ? <p>We review requests before sending a short brief to one or two operators. We relay the first proposal. Your name, email and original message stay out of that brief. You decide whether to contact an operator.</p> :
+    <p>Local introductions are closed. You can use our guides and calculators without submitting a request.</p>}
+  <p>Before accepting requests we check business licenses, inbound service credentials, insurance and English-language support. We agree on response times, referral fees and responsibility for cancellations in writing. Read our <a href="/terms/">terms</a> and <a href="/privacy-policy/#sharing">sharing policy</a>.</p>
+  <h2 id="photographs">Photographs and credits</h2>
+  <p>Our original collection uses scaled WebP copies of photographs released into the public domain, including those shared under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>. Each link opens the source record on Wikimedia Commons, PxHere or Hippopx.</p>
+  <ul>{Object.entries(photos).map(([id, photo]) => <li id={'photo-'+id}><a href={photo.source}>{photo.alt}</a> · {photo.author} · {photo.license}</li>)}</ul>
+  {Object.values(library).some(p=>p.credit.startsWith('upload-')) && <>
+    <h3>Additional photography</h3>
+    <ul>{Object.values(library).filter(p=>p.credit.startsWith('upload-')).map(p=>
+     <li id={p.credit}>{p.source?<a href={p.source}>{p.alt}</a>:p.alt} · {p.author} · {p.license}</li>)}</ul>
+  </>}
+  <h3>Guide photography</h3>
+  <p>Five illustrations use AI to recompose source photographs. They show the subjects for context and may differ from current buildings, vehicles and surroundings. The credits below refer to the original photographs.</p>
+  <ul>{Object.entries(guidePhotos).map(([id,photo])=><li id={'credit-'+id}><a href={photo.source}>{photo.alt}</a> · {photo.author} · CC0{'edited' in photo && photo.edited ? ' · AI-edited illustration' : ''}</li>)}</ul>
+</article></BaseLayout>

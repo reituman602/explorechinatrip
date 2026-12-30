@@ -1,0 +1,15 @@
+---
+const icons = {
+  passport: ['M11 7V5l19-3v5M8 7h25v30H8zM16 31h9', 'M28 19a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM13 19h15M20.5 11.5q-6 7.5 0 15 6-7.5 0-15Z'],
+  calendar: ['M5 9h30v26H5zM5 16h30M12 5v8M28 5v8M11 22h2m5 0h2m-9 6h2m5 0h2','M32 26a4.5 4.5 0 1 1-9 0 4.5 4.5 0 1 1 9 0Z'],
+  budget: ['M7 4h26v32H7zM12 9h16v7H12zM13 22h1m6 0h1m-8 5h1m6 0h1m-8 5h1m6 0h1','M27 22h1m-1 5v5'],
+  train: ['M8 25V10q0-6 12-6t12 6v15q0 4-4 4H12q-4 0-4-4ZM8 11h24M8 19h24m-12-8v8m-6 10-6 8m18-8 6 8m-21-4h18','M13 24h2m10 0h2M18 8h4'],
+  wallet: ['M33 17v-5H8a3 3 0 0 1 0-6h21v6M5 9v21q0 4 4 4h24v-6','M36 18H25a5 5 0 0 0 0 10h11zM25 23h1'],
+  phone: ['M23 4H9v32h22V12zM14 10h3','M14 17h12v13H14zM14 23h4m4 0h4m-8-6v13m4-13v13']
+};
+interface Props { name: keyof typeof icons }
+const [frame,detail] = icons[Astro.props.name];
+---
+<svg class="tool-icon" width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d={frame}/><path d={detail} stroke="var(--rust)"/>
+</svg>

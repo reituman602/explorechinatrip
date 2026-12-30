@@ -1,0 +1,226 @@
+{
+  "hotels-beijing": {
+    "path": "/compare/china-hotels-for-foreigners/",
+    "partner": "trip",
+    "target": "https://www.trip.com/hotels/beijing-hotels-list-1/",
+    "enabled": true,
+    "go": true
+  },
+  "hotels-xian": {
+    "path": "/compare/china-hotels-for-foreigners/",
+    "partner": "trip",
+    "target": "https://www.trip.com/hotels/xi-an-hotels-list-10/",
+    "enabled": true,
+    "go": true
+  },
+  "banner-hotels-shanghai": {
+    "path": "/compare/china-hotels-for-foreigners/",
+    "partner": "trip",
+    "target": "https://www.trip.com/hotels/shanghai-hotels-list-2/",
+    "enabled": true,
+    "go": true,
+    "banner": {
+      "brand": "Trip.com",
+      "photo": "shanghai",
+      "title": "Where to stay in Shanghai",
+      "detail": "Compare the same room type on both sides of the river. For a late flight, check the desk hours before booking.",
+      "action": "Compare Shanghai hotels"
+    }
+  },
+  "mutianyu-private": {
+    "path": "/compare/mutianyu-great-wall-tour-cost/",
+    "partner": "viator",
+    "target": "https://www.viator.com/tours/Beijing/Mutianyu-Great-Wall-Private-Tour/d321-179173P5",
+    "enabled": true,
+    "go": true
+  },
+  "banner-mutianyu-day-trip": {
+    "path": "/compare/mutianyu-great-wall-tour-cost/",
+    "partner": "klook",
+    "target": "",
+    "enabled": true,
+    "go": false,
+    "banner": {
+      "brand": "Klook",
+      "photo": "beijing",
+      "title": "A day at Mutianyu",
+      "detail": "Check the pickup point and return time. Add any missing lift tickets before comparing the total with the coach.",
+      "action": "View the Klook day trip"
+    }
+  },
+  "chengdu-panda-pickup": {
+    "path": "/guides/chengdu-trip-planner/",
+    "partner": "gyg",
+    "target": "https://www.getyourguide.com/chengdu-l1697/chengdu-panda-base-sanxingdui-day-tour-english-tour-guide-t1530781/",
+    "enabled": true,
+    "go": true
+  },
+  "chengdu-leshan": {
+    "path": "/guides/chengdu-trip-planner/",
+    "partner": "viator",
+    "target": "https://www.viator.com/tours/Chengdu/Private-Day-Tour-Chengdu-Panda-and-Leshan-Buddha/d322-15971P6",
+    "enabled": true,
+    "go": true
+  },
+  "chongqing-hotel": {
+    "path": "/guides/chongqing-trip-planner/",
+    "partner": "trip",
+    "target": "https://www.trip.com/hotels/chongqing-hotels-list-4/",
+    "enabled": true,
+    "go": true
+  },
+  "chongqing-private": {
+    "path": "/guides/chongqing-trip-planner/",
+    "partner": "viator",
+    "target": "https://www.viator.com/tours/Chongqing/Group-Priced-Private-Chongqing-City-Tour-Extention-1/d24779-111778P4",
+    "enabled": true,
+    "go": true
+  },
+  "xian-warriors": {
+    "path": "/guides/essential-china-apps-and-tickets/",
+    "partner": "viator",
+    "target": "https://www.viator.com/tours/Xian/Best-Xian-Private-Day-Tour/d326-10289P33",
+    "enabled": true,
+    "go": true
+  },
+  "shanghai-bank": {
+    "path": "/guides/shanghai-trip-planner/",
+    "partner": "trip",
+    "target": "https://www.trip.com/hotels/shanghai-hotels-list-2/",
+    "enabled": true,
+    "go": true
+  },
+  "shanghai-airport": {
+    "path": "/guides/shanghai-trip-planner/",
+    "partner": "trip",
+    "target": "https://www.trip.com/airport-transfers/",
+    "enabled": true,
+    "go": true
+  },
+  "zhangjiajie-gate": {
+    "path": "/guides/zhangjiajie-trip-planner/",
+    "partner": "trip",
+    "target": "https://www.trip.com/hotels/zhangjiajie-hotels-list-27/",
+    "enabled": true,
+    "go": true
+  },
+  "zhangjiajie-forest": {
+    "path": "/guides/zhangjiajie-trip-planner/",
+    "partner": "viator",
+    "target": "https://www.viator.com/tours/Zhangjiajie/Full-Day-Private-Tour-of-Zhangjiajie-Wulingyuan-National-Forest-Park/d24683-40944P19",
+    "enabled": true,
+    "go": true
+  },
+  "hainan-sanya-arrival": {
+    "path": "/visa/hainan-visa-free-guangzhou-transit/",
+    "partner": "trip",
+    "target": "https://www.trip.com/hotels/sanya-hotels-list-43/",
+    "enabled": true,
+    "go": true
+  },
+  "rail-search": {
+    "path": "/guides/china-high-speed-trains-12306-vs-trip/",
+    "partner": "trip",
+    "target": "https://www.trip.com/trains/china/",
+    "enabled": true,
+    "go": true
+  },
+  "banner-rail-search": {
+    "path": "/guides/china-high-speed-trains-12306-vs-trip/",
+    "partner": "trip",
+    "target": "https://www.trip.com/trains/china/",
+    "enabled": true,
+    "go": true,
+    "banner": {
+      "brand": "Trip.com",
+      "photo": "crh",
+      "title": "{from} to {to}",
+      "detail": "Enter both cities and your date. Check the station names and seat class before you pay.",
+      "action": "Check trains"
+    }
+  },
+  "flight-search": {
+    "path": "/guides/china-high-speed-trains-12306-vs-trip/",
+    "partner": "trip",
+    "target": "https://www.trip.com/flights/",
+    "enabled": true,
+    "go": true
+  },
+  "banner-flight-search": {
+    "path": "/guides/china-high-speed-trains-12306-vs-trip/",
+    "partner": "trip",
+    "target": "https://www.trip.com/flights/",
+    "enabled": true,
+    "go": true,
+    "banner": {
+      "brand": "Trip.com",
+      "photo": "daxing",
+      "title": "{from} to {to}",
+      "detail": "Enter both cities and your date. Check the airport and baggage allowance before you pay.",
+      "action": "Check flights"
+    }
+  },
+  "banner-esim-activation": {
+    "path": "/guides/china-esim-vpn/",
+    "partner": "airalo",
+    "target": "",
+    "enabled": true,
+    "go": false,
+    "banner": {
+      "photo": "chongqing",
+      "brand": "Airalo",
+      "title": "Data for your days in China",
+      "detail": "Match the validity period to your trip. Check whether your plan starts at installation or on first connection.",
+      "action": "View Airalo China plans"
+    }
+  },
+  "esim-china-plans": {
+    "path": "/guides/china-esim-vpn/",
+    "partner": "airalo",
+    "target": "",
+    "enabled": true,
+    "go": true
+  },
+  "hotels-chengdu": {
+    "path": "/compare/china-hotels-for-foreigners/",
+    "partner": "trip",
+    "target": "https://www.trip.com/hotels/chengdu-hotels-list-28/",
+    "enabled": true,
+    "go": true
+  },
+  "hotels-chongqing": {
+    "path": "/compare/china-hotels-for-foreigners/",
+    "partner": "trip",
+    "target": "https://www.trip.com/hotels/chongqing-hotels-list-4/",
+    "enabled": true,
+    "go": true
+  },
+  "mutianyu-coach": {
+    "path": "/compare/mutianyu-great-wall-tour-cost/",
+    "partner": "viator",
+    "target": "https://www.viator.com/en-GB/tours/Beijing/Beijing-Trip-to-Mutianyu-Great-Wall-by-Zanbus/d321-211351P22",
+    "enabled": true,
+    "go": true
+  },
+  "shanghai-rail": {
+    "path": "/guides/shanghai-trip-planner/",
+    "partner": "trip",
+    "target": "https://www.trip.com/trains/china/",
+    "enabled": true,
+    "go": true
+  },
+  "chongqing-rail": {
+    "path": "/guides/chongqing-trip-planner/",
+    "partner": "trip",
+    "target": "https://www.trip.com/trains/china/",
+    "enabled": true,
+    "go": true
+  },
+  "zhangjiajie-flight": {
+    "path": "/guides/zhangjiajie-trip-planner/",
+    "partner": "trip",
+    "target": "https://www.trip.com/flights/",
+    "enabled": true,
+    "go": true
+  }
+}

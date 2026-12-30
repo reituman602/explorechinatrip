@@ -1,0 +1,112 @@
+{
+  "crh": {
+    "author": "Anthony Ivanoff",
+    "alt": "Illustration: A high-speed train alongside the platform in Guangzhou",
+    "source": "https://commons.wikimedia.org/wiki/File%3ACRH3_High_Speed_Train_in_Guangzhou%2C_China.jpg",
+    "width": 1500,
+    "height": 750,
+    "edited": true
+  },
+  "machines": {
+    "author": "Nikolamikovic82",
+    "alt": "Passengers using ticket machines at a Shanghai railway station",
+    "source": "https://commons.wikimedia.org/wiki/File%3ARailway_station%2C_Shanghai.jpg",
+    "width": 750,
+    "height": 1000
+  },
+  "juyong": {
+    "author": "Huangdan2060",
+    "alt": "Illustration: The Great Wall disappearing into mist at Juyong Pass",
+    "source": "https://commons.wikimedia.org/wiki/File%3AGreat_Wall_of_China_at_Juyong_Pass12.jpg",
+    "width": 1500,
+    "height": 750,
+    "edited": true
+  },
+  "store": {
+    "author": "Brakeet",
+    "alt": "Illustration: Convenience store in Shanghai",
+    "source": "https://commons.wikimedia.org/wiki/File%3AConvenience_stores_in_Shanghai_02.jpg",
+    "width": 1500,
+    "height": 750,
+    "edited": true
+  },
+  "gates": {
+    "author": "AmiCridosa",
+    "alt": "Ticket barriers and service counter at Malianwa station in Beijing",
+    "source": "https://commons.wikimedia.org/wiki/File%3A18_%E9%A9%AC%E8%BF%9E%E6%B4%BC_%E5%8F%B0_15.jpg",
+    "width": 1000,
+    "height": 750
+  },
+  "metro": {
+    "author": "Liuxingy",
+    "alt": "Subway entrance outside Beijing Railway Station",
+    "source": "https://commons.wikimedia.org/wiki/File%3A%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%81%E5%8C%97%E4%BA%AC%E7%AB%99%E8%BF%9B%E7%AB%99%E5%8F%A3.jpg",
+    "width": 1000,
+    "height": 563
+  },
+  "capital": {
+    "author": "Hermann Luyken",
+    "alt": "Inside Terminal 3 at Beijing Capital International Airport",
+    "source": "https://commons.wikimedia.org/wiki/File%3A2014.10.01.105731_Terminal_3_Airport_Bejing.jpg",
+    "width": 1000,
+    "height": 667
+  },
+  "daxing": {
+    "author": "H2v5o68z",
+    "alt": "Daylight through the windows at Beijing Daxing International Airport",
+    "source": "https://commons.wikimedia.org/wiki/File%3AInterior_of_Beijing_Daxing_International_Airport_2.jpg",
+    "width": 1000,
+    "height": 750
+  },
+  "peace": {
+    "author": "Jan Kranendonk",
+    "alt": "Illustration: The Peace Hotel in Shanghai seen from street level",
+    "source": "https://commons.wikimedia.org/wiki/File%3AFairmont_Peace_hotel_in_Shanghai.jpg",
+    "width": 1500,
+    "height": 750,
+    "edited": true
+  },
+  "park": {
+    "author": "Suicasmo",
+    "alt": "Inside the Park Hotel in Shanghai",
+    "source": "https://commons.wikimedia.org/wiki/File%3APark_Hotel_Shanghai_-_interior_20250505-2.jpg",
+    "width": 1000,
+    "height": 667
+  },
+  "gate": {
+    "author": "Gary Todd",
+    "alt": "Tiananmen Gate in Beijing",
+    "source": "https://commons.wikimedia.org/wiki/File%3AForbidden_City_%289870620895%29.jpg",
+    "width": 1000,
+    "height": 667
+  },
+  "sanya": {
+    "author": "Huangdan2060",
+    "alt": "Palm trees along the Sanya waterfront in Hainan",
+    "source": "https://commons.wikimedia.org/wiki/File%3ABeaches_in_Sanya%2C_Hainan%2C_China4.jpg",
+    "width": 750,
+    "height": 1000
+  },
+  "baiyun": {
+    "author": "Brücke-Osteuropa",
+    "alt": "Illustration: Control tower and apron at Guangzhou Baiyun Airport",
+    "source": "https://commons.wikimedia.org/wiki/File%3ABaiyun_Airport_Guangzhou.jpg",
+    "width": 1500,
+    "height": 750,
+    "edited": true
+  },
+  "pit": {
+    "author": "沈澄心",
+    "alt": "Rows of terracotta warriors in Pit 1 near Xi’an",
+    "source": "https://commons.wikimedia.org/wiki/File%3ATerracotta_Army_-_Pit_1_20240806_07.jpg",
+    "width": 960,
+    "height": 720
+  },
+  "dumplings": {
+    "author": "Brücke-Osteuropa",
+    "alt": "Dumplings served in Xi’an",
+    "source": "https://commons.wikimedia.org/wiki/File%3AJiaozi_in_Xian_20.jpg",
+    "width": 1000,
+    "height": 750
+  }
+}

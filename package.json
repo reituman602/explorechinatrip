@@ -4,13 +4,19 @@
   "version": "0.4.0",
   "private": true,
   "scripts": {
+    "admin": "node scripts/ops/server.mjs",
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "node scripts/build.mjs",
+    "verify:site": "node scripts/verify-build.mjs && node scripts/verify-tools.mjs && node scripts/verify-budget.mjs && node scripts/verify-transfers.mjs && node scripts/verify-inquiry.mjs && node scripts/verify-cleanup.mjs && node scripts/verify-pages.mjs && node scripts/verify-ops.mjs && node scripts/verify-editor.mjs && node scripts/verify-studio.mjs && tsc --noEmit",
+    "check:launch": "node scripts/check-launch.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
+    "build:release": "npm run check:launch && npm run build && node scripts/verify-build.mjs",
     "preview": "wrangler pages dev ./dist",
-    "test": "vitest run",
+    "test": "vitest run --dir src",
     "test:watch": "vitest",
     "db:migrate:local": "wrangler d1 migrations apply explorechinatrip-db --local",
-    "db:migrate:remote": "wrangler d1 migrations apply explorechinatrip-db --remote"
+    "db:migrate:remote": "wrangler d1 migrations apply explorechinatrip-db --remote",
+    "format:components": "prettier --write \"src/components/*.tsx\""
   },
   "dependencies": {
     "@astrojs/cloudflare": "^12.0.0",
@@ -27,8 +33,12 @@
     "@cloudflare/workers-types": "^4.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "prettier": "3.5.3",
+    "sharp": "^0.34.5",
     "typescript": "^5.7.0",
     "vitest": "^3.0.0",
-    "wrangler": "^3.0.0"
+    "wrangler": "^4.59.2",
+    "@mdx-js/mdx": "3.1.1",
+    "remark-gfm": "4.0.1"
   }
 }

@@ -1,0 +1,13 @@
+name = "explorechinatrip-cleanup"
+main = "index.ts"
+compatibility_date = "2026-01-14"
+workers_dev = false
+preview_urls = false
+
+[triggers]
+crons = ["17 0 * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "explorechinatrip-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"

@@ -1,0 +1,22 @@
+---
+import rules from '../lib/twov/rules.2026-08-20.json';
+const regions = rules.provinces.map(region => ({
+  ...region,
+  ports: rules.ports.filter(port => port.provinceCode === region.code),
+}));
+if (regions.some(region => !region.ports.length) || regions.flatMap(r => r.ports).length !== rules.ports.length)
+  throw new Error('Check transit port assignments');
+---
+<section id="transit-areas">
+  <h2>{rules.ports.length} entry ports across {regions.length} regions</h2>
+  <p>Find your arrival port first. Then check each place where you plan to travel, including day trips. A city on the stay list may have no designated entry port of its own.</p>
+  <table>
+    <thead><tr><th scope="col">Region</th><th scope="col">Entry ports</th><th scope="col">Permitted stay</th></tr></thead>
+    <tbody>{regions.map(region => <tr>
+      <th scope="row">{region.name}</th>
+      <td>{region.ports.map(port => <div>{port.name}</div>)}</td>
+      <td>{region.scope === 'partial' ? region.permittedCities?.map(city => city.name).join(', ') : 'Entire region'}</td>
+    </tr>)}</tbody>
+  </table>
+  <p>Check the <a href={rules.meta.officialSources[0].url}>NIA port and stay-area list</a> again before booking a replacement flight or changing a rail connection.</p>
+</section>

@@ -1,0 +1,8 @@
+---
+import EsimReadinessChecker from '../EsimReadinessChecker';
+import { buildAffiliateUrl } from '../../lib/affiliate';
+interface Props { contextual: boolean; enableAiralo: boolean }
+const subid = 'banner-esim-activation';
+const offer = Astro.props.enableAiralo ? buildAffiliateUrl('airalo', subid, Astro.url.pathname) : undefined;
+---
+<EsimReadinessChecker client:idle offer={offer}/><noscript><p>Enable JavaScript to use these controls. The example cannot update offline.</p></noscript>

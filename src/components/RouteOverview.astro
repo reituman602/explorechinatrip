@@ -1,0 +1,23 @@
+---
+import { routes } from '../lib/itineraries';
+import {library} from '../lib/library';
+import Scenery from './Scenery.astro';
+interface Props { slug: string; cover?: string }
+const route = routes.find(r => r.slug === Astro.props.slug);
+const image=Astro.props.cover || route?.image;
+const photo=image && library[image];
+---
+{route && image && photo && <figure class="trip-overview" data-cover={Astro.props.cover}>
+  <Scenery city={image} />
+  <figcaption>
+    <div class="trip-stops" aria-label="Overnight stops in travel order">
+      {route.stops.map(([city,nights]) => <div>
+        <strong>{city}</strong><span>{`${nights} ${nights === 1 ? 'night' : 'nights'}`}</span>
+      </div>)}
+    </div>
+    <div class="fine trip-caption">
+      <span>{route.days} days · {route.days - 1} nights</span>
+      <a href={'/methodology/#'+photo.credit}>{photo.author} · {photo.license}</a>
+    </div>
+  </figcaption>
+</figure>}

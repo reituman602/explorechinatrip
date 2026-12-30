@@ -1,0 +1,88 @@
+---
+import {library} from '../lib/library';
+import {views} from '../lib/home.json';
+---
+<destination-gallery data-cover={views[0][0]} aria-label="Scenes from China" role="region" aria-roledescription="carousel">
+  {views.map(([key, place],i) => {
+    const photo = library[key];
+    const base = '/photos/' + key;
+    return <figure hidden={i !== 0}>
+      <img src={base+'.webp'} srcset={base+'-sm.webp 400w, '+base+'.webp '+photo.width+'w'}
+        sizes="(max-width: 760px) 92vw, (max-width: 1280px) 49vw, 620px"
+        width={photo.width} height={photo.height} alt={photo.alt}
+        loading={i === 0 ? 'eager' : 'lazy'} decoding={i === 0 ? 'async' : 'sync'} fetchpriority={i === 0 ? 'high' : 'auto'} />
+      <figcaption>
+        <a href={'/methodology/#'+photo.credit} aria-label={place + ' · ' + photo.author + ', ' + photo.license + '. View credits.'} title={photo.author + ' · ' + photo.license}>
+          <svg width="16" height="18" viewBox="0 0 18 20" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.6">
+            <path d="M16 8c0 5-7 10.5-7 10.5S2 13 2 8a7 7 0 1 1 14 0Z"/><circle cx="9" cy="8" r="2.5"/>
+          </svg>
+          {place}
+        </a>
+      </figcaption>
+    </figure>
+  })}
+  <div class="gallery-control" hidden>
+    <span aria-live="polite" aria-atomic="true" class="sr-only"></span>
+    {['Previous','Next'].map((direction,i)=>
+      <button type="button" aria-label={direction + ' photograph'}>
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d={i===0?'M18 10H2m6-6-6 6 6 6':'M2 10h16m-6-6 6 6-6 6'}/>
+        </svg>
+      </button>
+    )}
+  </div>
+</destination-gallery>
+<script>
+  class DestinationGallery extends HTMLElement {
+    connectedCallback() {
+      const photos = this.querySelectorAll('figure');
+      const controls = this.querySelector<HTMLElement>('.gallery-control')!;
+      const status = controls.querySelector('span')!;
+      const [prev, next] = controls.querySelectorAll('button');
+      let current = 0;
+      let requested = 0;
+      async function show(step: number) {
+        requested = (requested + step + photos.length) % photos.length;
+        const target = requested;
+        if (target === current) return;
+        // Hidden lazy images need an explicit load before they can be decoded.
+        const image = photos[target].querySelector('img')!;
+        image.loading = 'eager';
+        try {
+          await image.decode();
+        } catch {
+          if (target === requested) status.textContent = 'Photograph unavailable.';
+          return;
+        }
+        if (target !== requested) return;
+        photos[current].hidden = true;
+        current = target;
+        photos[current].hidden = false;
+        status.textContent = (current+1)+' of '+photos.length+', '+photos[current].querySelector('a')!.textContent;
+      }
+      prev.onclick = () => show(-1);
+      next.onclick = () => show(1);
+      controls.hidden = false;
+    }
+  }
+  if (!customElements.get('destination-gallery')) customElements.define('destination-gallery', DestinationGallery);
+</script>
+<style>
+  destination-gallery {
+    position:relative;display:block;aspect-ratio:1.61;overflow:hidden;
+    border-radius:8px;background:#29333a;--inset:22px;
+  }
+  figure, img, figure::after{position:absolute;inset:0;width:100%;height:100%;margin:0}
+  img{object-fit:cover}
+  figure::after{content:"";background:linear-gradient(transparent 60%,rgb(8 15 21 / .66));pointer-events:none}
+  figcaption,.gallery-control:not([hidden]){display:flex;align-items:center;position:absolute;bottom:var(--inset);z-index:1;gap:9px}
+  figcaption{left:var(--inset);height:38px}
+  figcaption a{color:white;font-size:13px;font-weight:500;display:flex;gap:7px;align-items:center;text-shadow:0 1px 4px #101418}
+  figcaption a:hover{text-decoration:underline}
+  .gallery-control{right:var(--inset)}
+  button{width:38px;height:38px;padding:0;border:1px solid #fffc;border-radius:50%;color:white;background:#17181836}
+  button:hover{background:white;border-color:white;color:#141413!important}
+  :focus-visible{outline-color:white}
+  @media(min-width:761px) and (max-width:1040px){destination-gallery{aspect-ratio:1.26}}
+  @media(max-width:760px){destination-gallery{--inset:14px;aspect-ratio:1.68}figcaption a{font-size:12px}}
+</style>
