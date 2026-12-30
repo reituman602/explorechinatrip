@@ -4,12 +4,8 @@ compatibility_flags = ["nodejs_compat"]
 pages_build_output_dir = "./dist"
 
 # For introductions, add the [[d1_databases]] block from docs/LAUNCH-v2.8.md.
-[vars]
-PUBLIC_SITE_URL = "https://explorechinatrip.com"
-# Only open introductions require PUBLIC_TURNSTILE_SITE_KEY at build time.
-
-# Configure secrets in Cloudflare Pages Dashboard -> Settings -> Environment variables
-# (and locally in .dev.vars which is gitignored):
+# Manage PUBLIC_* build variables and runtime secrets in Cloudflare Pages Dashboard
+# -> Settings -> Variables and Secrets (and locally in .env.local / .dev.vars):
 # TURNSTILE_SECRET_KEY
 # IP_HASH_SALT
 # TELEGRAM_BOT_TOKEN
