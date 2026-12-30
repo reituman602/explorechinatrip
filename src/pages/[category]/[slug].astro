@@ -37,7 +37,7 @@ const org = {'@id':'https://explorechinatrip.com/methodology/#org'};
 ---
 <BaseLayout title={d.title} description={d.description} schema={{'@type':d.schemaType,headline:d.h1,description:d.description,datePublished:d.datePublished,dateModified:d.dateModified,author:editor ?? org,publisher:org,citation:d.officialSources.map(s=>s.url)}}>
   <article class="article">
-    <div class="meta"><span class="eyebrow">{d.category}</span><VerifiedBadge date={d.verifiedDate}/></div>
+    <div class="meta"><span class="eyebrow">{d.category}</span><span class="fine">Published <time datetime={d.datePublished}>{d.datePublished}</time></span><VerifiedBadge date={d.verifiedDate}/></div>
     <h1>{d.h1}</h1>
     <p class="lede">{d.quickAnswer}</p>
     {editor && <p class="fine">By <a href="/methodology/#editor">{editor.name}</a></p>}

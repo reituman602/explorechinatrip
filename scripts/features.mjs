@@ -1,3 +1,4 @@
+import {indexingEnabled} from './seo.mjs';
 import { loadEnv } from 'vite';
 
 export function loadFeatures() {
@@ -12,5 +13,7 @@ export function loadFeatures() {
     klook: configured('PUBLIC_KLOOK_MUTIANYU_URL') && /^https:\/\/klook\.tpm\.li\/[a-zA-Z0-9_-]+$/.test(settings.PUBLIC_KLOOK_MUTIANYU_URL),
     travelpayouts: false,
   };
-  return { settings, inquiriesOpen, partners };
+  const ga4Id = indexingEnabled(settings) ? settings.PUBLIC_GA4_MEASUREMENT_ID?.trim() || '' : '';
+  if (ga4Id && !/^G-[A-Z0-9]+$/.test(ga4Id)) throw Error('Invalid GA4 measurement ID');
+  return { settings, inquiriesOpen, partners, ga4Id };
 }

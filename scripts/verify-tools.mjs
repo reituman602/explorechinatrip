@@ -124,6 +124,11 @@ for (const [i,pair] of pairs.entries()) {
   }
 }
 const pay=await load('PaymentFeeCalculator');pay();state[0]='201';assert.match(pay().html,/6.03/);state[0]='200';assert.match(pay().html,/No platform fee/);
+state[0]='1000000';
+const largePayment=pay().html;
+assert.match(largePayment,/1,030,000.00/);
+assert.match(largePayment,/limits per transaction/);
+assert.doesNotMatch(largePayment,/5000 payments/);
 const trainAction = text => find(trains().tree, n => n.props.children === text);
 state[0]=0;state[1]=false;state[2]='solo_light';
 const editTransfer = value => find(trains().tree,n=>n.props.maxLength===4).props.onChange({target:{value}});

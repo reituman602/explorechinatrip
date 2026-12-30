@@ -3,12 +3,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { roomBenchmarks } from '../../lib/tools/trip-budget';
 import TripBudget from '../../components/TripBudget';
 import VerifiedBadge from '../../components/VerifiedBadge.astro';
+const verifiedDate = '2026-12-28';
 ---
 <BaseLayout title="China trip cost calculator for 7, 9, 10 or 14 days"
   description="Build a budget in yuan from actual hotel, ticket and transport prices. Compare costs per room, per person and for your whole party."
-  schema={{'@type':'WebApplication',name:'China trip cost calculator',applicationCategory:'TravelApplication',operatingSystem:'Any',offers:{'@type':'Offer',price:'0',priceCurrency:'CNY'}}}>
+  schema={{'@type':'WebApplication',dateModified:verifiedDate,name:'China trip cost calculator',applicationCategory:'TravelApplication',operatingSystem:'Any',offers:{'@type':'Offer',price:'0',priceCurrency:'CNY'}}}>
   <article class="article">
-    <div class="meta"><span class="eyebrow">Planning tools</span><VerifiedBadge date="2026-12-28"/></div>
+    <div class="meta"><span class="eyebrow">Planning tools</span><VerifiedBadge date={verifiedDate}/></div>
     <h1>China trip cost calculator</h1>
     <p class="lede">What will your trip cost? Start with the tickets you can price today, then fill in rooms, meals and transfers as you get quotes.</p>
     <TripBudget client:idle/>

@@ -6,8 +6,9 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { createServer } from 'node:net';
 
+import { indexingEnabled } from './seo.mjs';
 import { loadFeatures } from './features.mjs';
-const { inquiriesOpen } = loadFeatures();
+const { inquiriesOpen, settings } = loadFeatures();
 const host = '127.0.0.1';
 const probe = createServer();
 await new Promise((done, reject) => probe.once('error', reject).listen(0, host, done));
@@ -67,6 +68,8 @@ try {
   for (const url of urls) {
     const res = await fetch(origin + url.pathname, {redirect:'manual'});
     assert.equal(res.status, 200, url.pathname);
+    assert.equal(res.headers.get('x-content-type-options'),'nosniff',url.pathname);
+    if (!indexingEnabled(settings)) assert.match(res.headers.get('x-robots-tag') || '',/noindex/i,url.pathname);
     assert.ok((await res.text()).includes('rel="canonical" href="' + url.href + '"'), url.pathname);
   }
   for (const path of ['/missing-page/', '/guides/missing-guide/', '/tools/']) {

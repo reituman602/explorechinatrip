@@ -1,10 +1,22 @@
+import {checkHeaders, headersForBuild, indexingEnabled} from './seo.mjs';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import assert from 'node:assert/strict';
 
 const read = path => readFileSync('dist/'+path,'utf8');
 import {redirects, partnerUrl, goPath} from '../src/lib/partner-url.mjs';
 import { loadFeatures } from './features.mjs';
-const { inquiriesOpen, partners, settings } = loadFeatures();
+const { inquiriesOpen, partners, settings, ga4Id } = loadFeatures();
+checkHeaders(read('_headers'),indexingEnabled(settings));
+const sourceHeaders=readFileSync('public/_headers','utf8');
+const liveHeaders=headersForBuild(sourceHeaders,true);
+assert.throws(()=>checkHeaders(sourceHeaders,true));
+assert.throws(()=>checkHeaders(liveHeaders,false));
+assert.equal(indexingEnabled({PUBLIC_INDEXING_ENABLED:'true'},'dev'),false);
+assert.equal(indexingEnabled({PUBLIC_INDEXING_ENABLED:'true'},'main'),true);
+assert.equal(indexingEnabled({},'main'),false);
+const ico=readFileSync('dist/favicon.ico');
+assert.equal(ico.readUInt16LE(2),1);
+assert.equal(ico.readUInt16LE(4),3);
 const registry=JSON.parse(readFileSync('src/lib/placements.json'));
 const go=redirects(registry,partners,settings);
 assert.equal(read('_redirects').trim(),Array.from(go,([src,dest])=>src+' '+dest+' 302').join('\n'));
@@ -14,6 +26,7 @@ const pages=new Map(files.map(file=>['/'+file.replace(/index\.html$/,''),read(fi
 const paths=[...pages.keys()].filter(path=>path!=='/404.html');
 const llms=read('llms.txt');
 const sitemap=read('sitemap-0.xml');
+assert.equal(sitemap.match(/<lastmod>/g)?.length,sitemap.match(/<loc>/g)?.length);
 const includes=JSON.parse(read('_routes.json')).include;
 assert.deepEqual(includes,['/api/inquiries','/api/inquiries/']);
 const articles=readdirSync('src/content/guides',{recursive:true}).filter(f=>f.endsWith('.mdx')).map(f=>'/'+f.replaceAll('\\','/').slice(0,-4)+'/');
@@ -144,6 +157,14 @@ for(const [path,html] of pages){
   }
   assert.equal(html.match(/<h1[ >]/g)?.length,1,path);
   const graph=JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/s)[1])['@graph'];
+  assert.equal(html.includes('id="analytics-choice"'),Boolean(ga4Id),path);
+  assert.ok(!html.includes('editor@explorechinatrip.com'),path);
+  if (['/terms/','/methodology/','/privacy-policy/'].includes(path)) assert.ok(html.includes('mailto:contact@explorechinatrip.com'),path);
+  if (['Article','WebApplication'].includes(graph[2]?.['@type'])) {
+    assert.ok(sitemap.includes('<loc>'+url+'</loc><lastmod>'+graph[2].dateModified+'</lastmod>'),path);
+    assert.ok(html.includes('datetime="'+graph[2].dateModified+'"'),path);
+    if(graph[2].datePublished)assert.ok(html.includes('Published <time datetime="'+graph[2].datePublished+'"'),path);
+  }
   assert.equal(graph[0]['@id'],origin+'/methodology/#org');
   assert.equal(graph[1]['@type'],'BreadcrumbList');
   const title = html.match(/<title>(.*?)<\/title>/)[1].replaceAll('&amp;', '&').replaceAll('&#39;', "'");

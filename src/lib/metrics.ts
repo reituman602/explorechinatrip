@@ -1,3 +1,4 @@
+import { analytics } from './analytics';
 export type Metric = 'pageview' | 'affiliate_click' | 'banner_view' | 'tool_use' |
   'transit_check' | 'calendar_export' | 'share_open' | 'inquiry_success';
 
@@ -5,23 +6,16 @@ export function toolAction(event: 'transit_check' | 'calendar_export' | 'inquiry
   if (typeof document !== 'undefined') document.dispatchEvent(new CustomEvent('ect:action', {detail:event}));
 }
 
-export function startMetrics(path: string, enabled: boolean) {
-  const site = 'explorechinatrip.com';
+export function startMetrics(path: string, id: string) {
   if (!/^\/(?:[a-z0-9-]+\/)*$/.test(path)) return;
-  const layer = window as Window & {dataLayer?: object[]};
+  analytics(path, id, trackInteractions);
+}
+
+function trackInteractions(emit:(event:string, subid?:string)=>void) {
   const send = (event: Metric, subid?: string) => {
     if (subid && !/^[a-z0-9_-]{1,64}$/.test(subid)) return;
-    (layer.dataLayer ??= []).push({event, path, ...(subid ? {subid} : {})});
-    if (!enabled || location.origin !== 'https://' + site || navigator.doNotTrack === '1' ||
-        (navigator as Navigator & {globalPrivacyControl?:boolean}).globalPrivacyControl) return;
-    const payload = {name:event, domain:site, url:'https://' + site + path,
-      ...(subid ? {props:{subid}} : {})};
-    void fetch('https://plausible.io/api/event', {
-      method:'POST', body:JSON.stringify(payload), headers:{'Content-Type':'text/plain'},
-      keepalive:true, credentials:'omit', referrerPolicy:'no-referrer', redirect:'error'
-    }).catch(()=>{ /* Telemetry must never interrupt a booking. */ });
+    emit(event, subid);
   };
-  send('pageview');
   document.addEventListener('ect:action', e => {
     const action = (e as CustomEvent).detail;
     if (action === 'transit_check' || action === 'calendar_export' || action === 'inquiry_success') send(action);

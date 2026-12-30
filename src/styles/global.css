@@ -406,6 +406,8 @@ footer {
   width: min(780px, 92%);
   margin: 48px auto;
 }
+.article .meta { gap: 6px 16px; }
+#analytics-settings { color: var(--body); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .meta, .fine, .badge, .sources {
   font-size: 13.5px;
   color: var(--muted);

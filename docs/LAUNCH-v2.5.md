@@ -56,7 +56,7 @@ npm run preview
 | 高铁与飞机 | 复核 src/lib/tools/city-pairs.json 中 30 组票价、接驳及行李费。当前只显示时间模型。逐站核实放票时间 |
 | eSIM 与支付 | 核实套餐时长、流量和价格，确认合作方正式落地页。2027-01-02 复核微信首绑活动，计算器未抵扣短期优惠 |
 | 联盟归因 | 通过公开构建变量配置实际 Trip Alliance ID、SID、Viator PID 等公开追踪值，确认 Airalo 核准链接及 sub_id 规范。当前页面会记录 subid，但没有真实合作身份时不能假设会产生佣金。分析服务须接收 dataLayer 的 affiliate_click |
-| 作者及合作地接 | 补齐真实署名、履历和个人主页，确认 editor@explorechinatrip.com 能收发。核验 1–2 家运营主体的入境游资质、导游证、责任险，取得署名、接送实拍及报价授权后填写 contributor 的 name、role、location。约定 24 小时报价和 12 个月归因 |
+| 作者及合作地接 | 补齐真实署名、履历和个人主页，确认 contact@explorechinatrip.com 能收发。核验 1–2 家运营主体的入境游资质、导游证、责任险，取得署名、接送实拍及报价授权后填写 contributor 的 name、role、location。约定 24 小时报价和 12 个月归因 |
 | 隐私与条款 | 上线前审核非旅行社边界、运营主体属地要求、GDPR/PIPL 跨境传输说明、数据接收方、删除流程和地接筛选承诺。确认后再公开启用询单 |
 
 ## Cloudflare Pages

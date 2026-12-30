@@ -4,7 +4,7 @@ import DatePlanner from '../../components/DatePlanner';
 import VerifiedBadge from '../../components/VerifiedBadge.astro';
 import calendar from '../../lib/tools/holidays-2027.json';
 ---
-<BaseLayout title="China trip date planner 2027" description="Check holiday pressure, makeup workdays and ticket release times in your time zone. Download train and Forbidden City reminders." schema={{'@type':'WebApplication',name:'China trip date planner',applicationCategory:'TravelApplication',operatingSystem:'Any',offers:{'@type':'Offer',price:'0',priceCurrency:'USD'}}}>
+<BaseLayout title="China trip date planner 2027" description="Check holiday pressure, makeup workdays and ticket release times in your time zone. Download train and Forbidden City reminders." schema={{'@type':'WebApplication',dateModified:calendar.meta.verifiedDate,name:'China trip date planner',applicationCategory:'TravelApplication',operatingSystem:'Any',offers:{'@type':'Offer',price:'0',priceCurrency:'USD'}}}>
 <article class="article prose">
   <div class="meta"><span class="eyebrow">Planning tools</span><VerifiedBadge date={calendar.meta.verifiedDate}/></div>
   <h1>China trip date planner 2027</h1>
@@ -14,5 +14,8 @@ import calendar from '../../lib/tools/holidays-2027.json';
   <h2>Read the holiday calendar</h2>
   <p>Red marks peak demand, amber signals a busy period and green means no flagged rush. These are estimates. A weekend can also be a working day.</p>
   <ul>{calendar.holidays.map(h=><li><strong>{h.name}</strong> · {h.startDate} – {h.endDate}</li>)}</ul>
+  <h3>Makeup working days in 2027</h3>
+  <p>These weekend dates are working days. Check weekday opening hours and allow extra time for commuter traffic.</p>
+  <ul>{calendar.makeupWorkdays.map(w => <li><time datetime={w.date}>{w.date}</time> · {w.weekday} · {w.relatedHoliday}</li>)}</ul>
   <p>Check the <a href={calendar.meta.officialSources[0].url}>holiday notice</a>, <a href="https://www.12306.cn/en/">China Railway</a> and <a href="https://ticket.dpm.org.cn/">Palace Museum</a>. A calendar event does not secure admission. See <a href="/guides/essential-china-apps-and-tickets/">the booking checklist</a>.</p>
 </article></BaseLayout>

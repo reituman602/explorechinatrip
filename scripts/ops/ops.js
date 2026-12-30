@@ -41,7 +41,7 @@ function render(){
   for(const [label,value] of [['可索引 / 常规页面',pages.filter(x=>x.index).length+' / '+pages.filter(x=>x.path!='/404.html').length],['工具 / 推广位',pages.filter(x=>x.tool).length+' / '+slots.length],['已到复核日',due],['浏览量',views()],['联盟点击',events('affiliate_click')]]){
     const a=el('article',label);a.append(el('strong',value??'—'));$('cards').append(a);
   }
-  $('notice').textContent=(data.analytics?'本地已开启正式域名事件发送。':'外部统计发送已关闭。')+' '+stats.state+' · 横线表示暂无数据。';
+  $('notice').textContent=(data.analytics?'当前构建已配置 GA4，正式域名仅在访客授权后统计。':'本地配置未启用 GA4。')+' '+stats.state+' · 横线表示暂无数据。';
   document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(tab===b.dataset.tab)));
   const editing=['articles','links','banners','media','home','publish'].includes(tab);
   $('build-tools').hidden=!editing;
@@ -94,7 +94,7 @@ function render(){
     const active=Object.keys(partners).filter(k=>partners[k]);
     panel.append(el('div','联盟 · '+(active.join(' / ')||'未配置')+'　 询单 · '+(data.inquiriesOpen?'开启':'关闭')+'　 OG 图片 · '+pages.filter(p=>p.card).length+' / '+pages.length));
     panel.append(el('h2','站长入口'));
-    for(const [label,url] of [['Cloudflare','https://dash.cloudflare.com/'],['Search Console','https://search.google.com/search-console/'],['Bing','https://www.bing.com/webmasters/'],['Plausible','https://plausible.io/explorechinatrip.com'],['正式站','https://explorechinatrip.com/'],['本地预览',local('/')]])panel.append(link(label,url));
+    for(const [label,url] of [['Cloudflare','https://dash.cloudflare.com/'],['Search Console','https://search.google.com/search-console/'],['Bing','https://www.bing.com/webmasters/'],['GA4','https://analytics.google.com/'],['正式站','https://explorechinatrip.com/'],['本地预览',local('/')]])panel.append(link(label,url));
     for(const [title,items] of [['首发验收',['生产构建核对真实署名、五个联盟及询单关闭状态','HTTPS 与 www 单跳 301 保留路径和参数','编辑邮箱外部收发、SPF、DKIM、DMARC','核对线上分享卡、手机工具与追踪参数','统计后台收到页面访问和测试事件','GSC 验证并提交 sitemap-index.xml','确认正式站与构建一致后提交 IndexNow']],['开放询单之前',['核查地接资质、签订协议、24 小时报价实测','预览 D1 迁移、Turnstile、四个密钥与 Telegram 脱敏通知','确认每日清理和删除请求流程','人工回信、隐私披露和用户同意全流程验收']]]){
       panel.append(el('h2',title));
       for(const item of items){

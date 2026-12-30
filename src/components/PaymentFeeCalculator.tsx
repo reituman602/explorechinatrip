@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { calculateChinaPaymentFee, type CardNetwork } from '../lib/tools/payment-esim';
 import { CardChoice } from './ToolFields';
 
+const yuan = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
 export default function PaymentFeeCalculator() {
   const [amount, setAmount] = useState('300');
   const [fx, setFx] = useState('0');
@@ -35,10 +37,13 @@ export default function PaymentFeeCalculator() {
     <div className="result" aria-live="polite">
       {Number(amount) >= 0.01 && Number(amount) <= 1e9 &&
         (card === 'unionpay_local' || (fx !== '' && Number(fx) >= 0 && Number(fx) <= 100))
-        ? <><h3>¥{r.totalPaidRmb.toFixed(2)} total</h3>
-          <p>Platform fee ¥{r.platformFeeRmb.toFixed(2)} · Issuer fee ¥{r.issuerFxFeeRmb.toFixed(2)}</p>
-          {r.triggers3PctFee
-            ? <p>If the merchant allows {r.recommendedSplits} payments of ¥200 or less, the modeled platform saving is ¥{r.splitSavingsRmb.toFixed(2)}. Keep the original total and check each receipt.</p>
+        ? <><h3>¥{yuan.format(r.totalPaidRmb)} total</h3>
+          <p>Platform fee ¥{yuan.format(r.platformFeeRmb)} · Issuer fee ¥{yuan.format(r.issuerFxFeeRmb)}</p>
+          <p className="fine">Estimate only. Check the fee at checkout and your wallet and bank limits per transaction and per day.</p>
+          {r.triggers3PctFee && r.recommendedSplits > 3
+            ? <p>For a large bill, ask which payment methods the merchant accepts. Do not rely on repeated small payments.</p>
+            : r.triggers3PctFee
+            ? <p>If the merchant allows {r.recommendedSplits} payments of ¥200 or less, the modeled platform saving is ¥{yuan.format(r.splitSavingsRmb)}. Keep the original total and check each receipt.</p>
             : <p>No platform fee in this model. A split would save nothing.</p>}</>
         : <p>Enter a positive bill and a valid fee percentage.</p>}
     </div>

@@ -1,6 +1,7 @@
 /// <reference types="astro/client" />
 /// <reference types="@cloudflare/workers-types" />
 
+declare const __GA4_ID__: string;
 declare const __INQUIRIES_OPEN__: boolean;
 declare const __PARTNERS__: Record<import('./lib/affiliate').AffiliatePartner, boolean>;
 

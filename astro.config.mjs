@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs';
 import {redirects} from './src/lib/partner-url.mjs';
 import { loadFeatures } from './scripts/features.mjs';
-const { inquiriesOpen, partners, settings } = loadFeatures();
+const { inquiriesOpen, partners, settings, ga4Id } = loadFeatures();
 import { defineConfig } from 'astro/config';
 import cloudflare from '@astrojs/cloudflare';
 import mdx from '@astrojs/mdx';
@@ -29,7 +29,7 @@ export default defineConfig({
     }),
   ],
   vite: {
-    define: { __INQUIRIES_OPEN__: JSON.stringify(inquiriesOpen), __PARTNERS__: JSON.stringify(partners) },
+    define: { __GA4_ID__: JSON.stringify(ga4Id), __INQUIRIES_OPEN__: JSON.stringify(inquiriesOpen), __PARTNERS__: JSON.stringify(partners) },
     // Astro's content sync also prebundles dependencies during a production build.
     // Never overwrite the dev server's live React JSX runtime with a production copy.
     cacheDir: process.env.NODE_ENV === 'production'

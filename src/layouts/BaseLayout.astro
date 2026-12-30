@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import AnalyticsChoice from '../components/AnalyticsChoice.astro';
 import ShareMenu from '../components/ShareMenu.astro';
 import { sections } from '../lib/sections';
 interface Props { title: string; description: string; schema?: Record<string, unknown>; noindex?: boolean; }
@@ -73,14 +74,16 @@ const graph = [
         <a href="/methodology/">Methodology &amp; disclosures</a>
         <a href="/privacy-policy/">Privacy Policy</a>
         <a href="/terms/">Terms</a>
+        {__GA4_ID__ && <button type="button" id="analytics-settings" hidden>Analytics settings</button>}
         <a href="https://en.nia.gov.cn/n147418/n147463/c183412/content.html">Immigration authority ↗</a>
       </div>
     </div>
   </footer>
+  {__GA4_ID__ && <AnalyticsChoice/>}
   <script>
     import { startMetrics } from '../lib/metrics';
     const path = document.body.dataset.metricsPath;
-    if (path) startMetrics(path, import.meta.env.PUBLIC_PLAUSIBLE_ENABLED === 'true');
+    if (path && __GA4_ID__) startMetrics(path, __GA4_ID__);
   </script>
 </body>
 </html>

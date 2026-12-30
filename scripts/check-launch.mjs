@@ -10,8 +10,8 @@ if (profile) {
   if (!profile.startsWith('https://') || !url || url.username || url.password || placeholder.test(profile))
     missing.push('PUBLIC_EDITOR_PROFILE (optional HTTPS public URL)');
 }
-if (env.PUBLIC_PLAUSIBLE_ENABLED && !['true','false'].includes(env.PUBLIC_PLAUSIBLE_ENABLED))
-  missing.push('PUBLIC_PLAUSIBLE_ENABLED (true/false)');
+if (env.PUBLIC_GA4_MEASUREMENT_ID && !/^G-[A-Z0-9]+$/.test(env.PUBLIC_GA4_MEASUREMENT_ID))
+  missing.push('PUBLIC_GA4_MEASUREMENT_ID (G-...)');
 if (env.PUBLIC_INQUIRIES_ENABLED && !['true','false'].includes(env.PUBLIC_INQUIRIES_ENABLED))
   missing.push('PUBLIC_INQUIRIES_ENABLED (true/false)');
 if (env.PUBLIC_INQUIRIES_ENABLED === 'true') {

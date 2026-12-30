@@ -1,0 +1,15 @@
+<aside hidden id="analytics-choice" aria-labelledby="analytics-label">
+  <strong id="analytics-label">Optional analytics</strong>
+  <p>Allow Google Analytics cookies to help us understand which guides, tools and booking links people use? Your choice won’t affect the tools. <a href="/privacy-policy/">Privacy policy</a></p>
+  <div>
+    <button type="button" data-choice="deny">Decline</button>
+    <button type="button" data-choice="allow">Allow analytics</button>
+  </div>
+</aside>
+<style>
+  aside { position:fixed; z-index:100; bottom:1rem; left:1rem; width:min(390px, calc(100% - 2rem)); max-height:70vh; overflow:auto; border:1px solid var(--line); padding:16px; background:var(--paper); box-shadow:0 6px 24px #0002; font:14px/1.55 var(--sans); }
+  aside p { margin:6px 0 12px; }
+  aside div { display:flex; gap:10px; flex-wrap:wrap; }
+  button { border:1px solid var(--muted); border-radius:24px; padding:10px 15px; cursor:pointer; color:var(--ink); }
+  button:hover, button:focus-visible { background:var(--pale); }
+</style>

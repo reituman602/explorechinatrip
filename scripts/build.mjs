@@ -1,3 +1,4 @@
+import {finishSeo} from './seo.mjs';
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, readFileSync, readdirSync } from 'node:fs';
 import sharp from 'sharp';
@@ -77,3 +78,5 @@ const {settings,partners}=loadFeatures();
 const rules=redirects(JSON.parse(readFileSync('src/lib/placements.json','utf8')),partners,settings);
 writeFileSync('dist/_redirects',Array.from(rules,([src,url])=>src+' '+url+' 302').join('\n')+'\n');
 console.log('Generated',rules.size,'affiliate redirects.');
+
+await finishSeo(settings);

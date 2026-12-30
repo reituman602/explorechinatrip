@@ -18,7 +18,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <h3>{editor.name} · Responsible editor</h3>
       <p>{editor.description}</p>
       {editor.sameAs && <a href={editor.sameAs[0]}>Editor profile ↗</a>}
-    </> : <p>The Explore China Trip editorial desk is responsible for the guides and the rules behind the calculators. Send corrections to <a href="mailto:editor@explorechinatrip.com">the editorial desk</a>.</p>}
+    </> : <p>The Explore China Trip editorial desk is responsible for the guides and the rules behind the calculators. Send corrections to <a href="mailto:contact@explorechinatrip.com">the editorial desk</a>.</p>}
   </section>
   <p>We check government notices against their effective dates, distinguish national rules from local exceptions and link to the issuing authority. A review date records an editorial check. Travel times are planning estimates and prices require dated, comparable quotes.</p>
   <h2>How to read a budget</h2>
@@ -26,10 +26,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <h2>When two sources disagree</h2>
   <p>Take your passport type, exact flight sequence and intended stops to the <a href="https://en.nia.gov.cn/n147418/n147468/c194788/content.html">National Immigration Administration’s 12367 hotline</a>. Check boarding documents separately with the operating airline. For tickets, the operator’s live inventory takes precedence over a reminder.</p>
   <h2>Corrections within 48 hours</h2>
-  <p>Email <a href="mailto:editor@explorechinatrip.com">editor@explorechinatrip.com</a> with the page address and official evidence, omitting personal documents. We will review reports and correct confirmed errors within 48 hours. Substantive edits update both the review and modification dates.</p>
+  <p>Email <a href="mailto:contact@explorechinatrip.com">contact@explorechinatrip.com</a> with the page address and official evidence, omitting personal documents. We will review reports and correct confirmed errors within 48 hours. Substantive edits update both the review and modification dates.</p>
   <h2>Local evidence and funding</h2>
   <p>Local operators may supply licensed photos, receipts, pickup notes and quotes. We identify contributors by name, role and location when their material appears. Contributors cannot buy a verdict.</p>
-  <p>We may earn commissions from clearly disclosed booking links. For referrals we may receive a fee from an operator. You contract and pay directly with that operator. We do not sell trips or collect travel payments.</p>
+  <p>We may earn commissions from clearly disclosed booking links. {__INQUIRIES_OPEN__ && 'For referrals we may receive a fee from an operator.'} You contract with and pay your chosen provider directly. We do not sell trips or collect travel payments.</p>
   {contributions.length > 0 && <section><h3>Local contributors</h3>
     {contributions.map(({data}) => <p>{data.contributor?.name}, {data.contributor?.role} in {data.contributor?.location} · <a href={'/'+data.category+'/'+data.slug+'/'}>{data.h1}</a></p>)}
   </section>}

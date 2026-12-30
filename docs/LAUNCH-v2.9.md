@@ -13,7 +13,7 @@
 ## 首发核对
 
 - 将 .env.example 中使用的联盟变量从本地配置同步至 Pages 构建环境。核对发布日志中的 trip、viator、gyg、airalo、klook。联盟全部缺失仍允许构建，应逐项核对。不要上传 .env.local。
-- 检查 www 到主域的单跳 301 是否保留路径和查询参数。用外部邮箱实测 editor@explorechinatrip.com 收发，检查 SPF、DKIM 和 DMARC。
+- 检查 www 到主域的单跳 301 是否保留路径和查询参数。用外部邮箱实测 contact@explorechinatrip.com 收发，检查 SPF、DKIM 和 DMARC。
 - 核对 /photos/shanghai.webp 和 /og/home.png 的缓存头。同名图片更新后，用户端可能保留旧图一周，紧急替换请使用新文件名。
 - 默认模式下 affiliate_click 仅写入浏览器 dataLayer，可选事件统计见下方。上线时核实页面流量统计和点击事件是否分别到达后台。统计工具事件时只发送事件名、路径和预设位置编号，排除查询参数、分享片段、表单内容和用户标识。启用外部服务前同步审阅隐私政策。
 - 点击率按同一时段、同一统计口径的推广点击次数除以对应页面浏览量计算。条件展示的横幅另计实际曝光。
@@ -33,7 +33,7 @@
 - 内容复核列出 19 篇文章、核价备注和白云专项日期。复核后人工编辑 MDX 的 verifiedDate、dateModified、nextReviewDate 和引用，重新构建。日期按电脑本地日历判断。
 - 运营台只显示聚合统计，不查询 D1、不显示访客个人资料。对账和验收清单使用当前浏览器在该端口的 localStorage，换电脑、清除站点数据或切换浏览器不会同步。月末选择月份并导出 CSV 备份。按确认佣金对账，不把点击当订单。
 - 可用 npm run indexnow 检查待提交清单。只有正式域名上线并核实后才运行 npm run indexnow -- --submit。Cloudflare Dashboard → Workers & Pages → explorechinatrip → Metrics → Web Analytics 可单独启用基础访问统计，下次部署生效。启用前核对隐私政策和脚本接收的数据。
-- Cloudflare 域名 → Rules → Redirect Rules 中建立 www 主机精确匹配的单条规则，目标为 https://explorechinatrip.com 加原路径，301 并保留查询字符串。先绑定主域并确认 www 走 Cloudflare 代理及有效证书。使用外部邮箱给 editor@explorechinatrip.com 发信并从该地址回复，检查送达与邮件头。
+- Cloudflare 域名 → Rules → Redirect Rules 中建立 www 主机精确匹配的单条规则，目标为 https://explorechinatrip.com 加原路径，301 并保留查询字符串。先绑定主域并确认 www 走 Cloudflare 代理及有效证书。使用外部邮箱给 contact@explorechinatrip.com 发信并从该地址回复，检查送达与邮件头。
 
 ### 可选事件统计
 

@@ -3,7 +3,7 @@ import {loadFeatures} from '../features.mjs';
 
 const read = file => readFileSync(file,'utf8');
 export function inventory(){
-  const {settings,partners,inquiriesOpen} = loadFeatures();
+  const {partners,inquiriesOpen,ga4Id} = loadFeatures();
   const pages=[], slots=[], reviews=[];
   const registry=JSON.parse(read('src/lib/placements.json'));
   const root='src/content/guides/';
@@ -32,33 +32,31 @@ export function inventory(){
     }
     if (path==='/guides/china-esim-vpn/' && html.includes('banner-esim-activation')) add('banner-esim-activation','Airalo');
   }
-  return {pages,slots,reviews,partners,inquiriesOpen, analytics:settings.PUBLIC_PLAUSIBLE_ENABLED==='true',
+  return {pages,slots,reviews,partners,inquiriesOpen, analytics:Boolean(ga4Id),
     built:available?statSync('dist/index.html').mtime.toISOString():null};
 }
 
-export async function report(days,key,request=fetch) {
-  if (!key) return {state:'未连接报表。未配置本地统计密钥。'};
-  if(![7,30,90].includes(Number(days))) throw Error('Invalid reporting period');
-  const end = new Date();
-  const start = new Date(end);
-  start.setDate(start.getDate()-Number(days)+1);
-  const range = [start,end].map(date=>date.toLocaleDateString('sv-SE'));
-  const query=async(metrics,dimensions,filters=[])=>{
-    const res=await request('https://plausible.io/api/v2/query',{
+export async function report(days,{property,token}={},request=fetch) {
+  if (!token || !/^\d+$/.test(property||'')) return {state:'未连接 GA4 报表。需在本地配置属性 ID 和只读访问令牌。'};
+  if (![7,30,90].includes(Number(days))) throw Error('Invalid reporting period');
+  const query=async(dimensions,metric)=>{
+    const res=await request('https://analyticsdata.googleapis.com/v1beta/properties/'+property+':runReport',{
       method:'POST',redirect:'error',signal:AbortSignal.timeout(12000),
-      headers:{'Content-Type':'application/json',Authorization:'Bearer '+key},
-      body:JSON.stringify({site_id:'explorechinatrip.com',date_range:range,metrics,dimensions,filters,pagination:{limit:1000}})
+      headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},
+      body:JSON.stringify({dateRanges:[{startDate:(Number(days)-1)+'daysAgo',endDate:'today'}],
+        dimensions:dimensions.map(name=>({name})),metrics:[{name:metric}],
+        dimensionFilter:{filter:{fieldName:'hostName',stringFilter:{matchType:'EXACT',value:'explorechinatrip.com'}}}})
     });
     if(!res.ok)throw Error(String(res.status));
-    const {results}=await res.json();
-    return results.map(({dimensions,metrics})=>[...dimensions,metrics[0]]);
+    const {rows=[]}=await res.json();
+    return rows.map(row=>[...row.dimensionValues.map(d=>d.value),Number(row.metricValues[0].value)]);
   };
   try {
     const [views,events,placement]=await Promise.all([
-      query(['pageviews'],['event:page']),
-      query(['events'],['event:page','event:goal']),
-      query(['events'],['event:props:subid','event:goal'],[['is','event:goal',['affiliate_click','banner_view']]])
+      query(['pagePath'],'screenPageViews'),
+      query(['pagePath','eventName'],'eventCount'),
+      query(['customEvent:subid','eventName'],'eventCount')
     ]);
-    return {state:'已连接 Plausible',views,events,placement};
-  }catch(e){return {state:'报表读取失败。检查密钥、权限、网络、目标及 subid 设置 '+(/^\d{3}$/.test(e.message)?e.message:'')}}
+    return {state:'已连接 GA4',views,events,placement};
+  }catch(e){return {state:'GA4 报表读取失败。检查令牌有效期、权限、网络和 subid 自定义维度。'+(/^\d{3}$/.test(e.message)?e.message:'')}}
 }

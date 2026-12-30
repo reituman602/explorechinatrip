@@ -68,8 +68,8 @@ const server=createServer(async(req,res)=>{
     const days=req.url.match(/^\/stats\/(7|30|90)$/)?.[1];
     if(!days)return reject(404);
     if(!(cache.get(days)?.expires>Date.now())){
-      const key=loadEnv('production',process.cwd(),'ECT_PLAUSIBLE_STATS_KEY').ECT_PLAUSIBLE_STATS_KEY;
-      cache.set(days,{expires:Date.now()+60000,value:report(days,key)});
+      const {ECT_GA4_PROPERTY_ID:property,ECT_GA4_ACCESS_TOKEN:token}=loadEnv('production',process.cwd(),'ECT_GA4_');
+      cache.set(days,{expires:Date.now()+60000,value:report(days,{property,token})});
     }
     return res.end(JSON.stringify(await cache.get(days).value));
   }catch{return reject(500)}
