@@ -5,6 +5,7 @@ import {library} from '../lib/library';
 import photos from '../lib/photos.json';
 import { getCollection } from 'astro:content';
 const contributions = (await getCollection('guides')).filter(entry => entry.data.contributor);
+const editedCount = Object.values(guidePhotos).filter(photo => 'edited' in photo && photo.edited).length;
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 <BaseLayout title="Our editorial standards and funding" description="How Explore China Trip reviews entry policies, labels estimates, corrects mistakes and funds independent travel guidance.">
@@ -46,6 +47,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
      <li id={p.credit}>{p.source?<a href={p.source}>{p.alt}</a>:p.alt} · {p.author} · {p.license}</li>)}</ul>
   </>}
   <h3>Guide photography</h3>
-  <p>Five illustrations use AI to recompose source photographs. They show the subjects for context and may differ from current buildings, vehicles and surroundings. The credits below refer to the original photographs.</p>
+  <p>{editedCount} illustrations use AI to recompose source photographs. They show the subjects for context and may differ from current buildings, vehicles and surroundings. The credits below refer to the original photographs.</p>
   <ul>{Object.entries(guidePhotos).map(([id,photo])=><li id={'credit-'+id}><a href={photo.source}>{photo.alt}</a> · {photo.author} · CC0{'edited' in photo && photo.edited ? ' · AI-edited illustration' : ''}</li>)}</ul>
 </article></BaseLayout>

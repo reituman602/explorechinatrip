@@ -400,6 +400,9 @@ footer {
   letter-spacing: -0.02em;
 }
 .footer-row a { text-decoration: none; color: var(--body); }
+.footer-meta { font-size: 13px; }
+.footer-meta a, .footer-meta #analytics-settings { color: var(--muted) !important; }
+.footer-meta #analytics-settings { margin-left: auto; }
 .footer-row a:hover, .footer-row a:focus-visible {
   color: var(--ink);
   text-decoration: underline;
@@ -411,7 +414,24 @@ footer {
   margin: 48px auto;
 }
 .article .meta { gap: 6px 16px; }
-#analytics-settings { color: var(--body); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+#analytics-settings {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--body) !important;
+  cursor: pointer;
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+#analytics-settings:hover, #analytics-settings:focus-visible {
+  background: transparent;
+  border-color: transparent;
+  color: var(--ink) !important;
+  text-decoration: underline;
+}
+#analytics-settings[hidden] { display: none; }
 .meta, .fine, .badge, .sources {
   font-size: 13.5px;
   color: var(--muted);
@@ -514,9 +534,10 @@ th {
 @media(max-width:760px){
   .footer-row strong { flex-basis:100%; }
   .footer-row { gap:4px 18px; }
-  .footer-row a, #analytics-settings {
+  .footer-row a, #analytics-settings:not([hidden]) {
     display:inline-flex; align-items:center; min-height:40px; padding:6px 0;
   }
+  .footer-meta #analytics-settings { margin-left: 0; }
   .policy-note { text-align:left;font-size:12px; }
   .brand { font-size:clamp(17px,4.85vw,21px);gap:7px; }
   .brand img { width:28px;height:28px; }

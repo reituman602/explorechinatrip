@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import AnalyticsChoice from '../components/AnalyticsChoice.astro';
+import SearchMenu from '../components/SearchMenu.astro';
 import ShareMenu from '../components/ShareMenu.astro';
 import { sections } from '../lib/sections';
 import { siteOperator } from '../lib/editor';
@@ -75,6 +76,7 @@ const graph = [
     <nav aria-label="Main">{nav.map(([label,path])=><a href={path} aria-current={Astro.url.pathname===path?'page':Astro.url.pathname.startsWith(path==='/#tools'?'/tools/':path)?'location':undefined}>{label}</a>)}</nav>
     <div class="bar-actions">
     <a class="plan" href={__INQUIRIES_OPEN__ ? "/plan-your-trip/" : "/itineraries/"}>{__INQUIRIES_OPEN__ ? "Plan Your Trip" : "Find a route"} <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+    <SearchMenu/>
     {!noindex && <ShareMenu url={url} title={title} tool={['240-hour-transit-without-visa','china-trip-date-planner'].includes(parts.at(-1) || '')}/>}
     </div>
   </div></header>
@@ -86,14 +88,12 @@ const graph = [
         <a href="/#tools">All tools &amp; guides</a>
         {Object.entries(sections).map(([key, section]) => <a href={'/'+key+'/'}>{section.label}</a>)}
       </div>
-      <div class="footer-row">
+      <div class="footer-row footer-meta">
         <a href="/about/">About</a>
         <a href="/contact/">Contact</a>
-        <a href="/methodology/">Methodology &amp; disclosures</a>
         <a href="/privacy-policy/">Privacy Policy</a>
         <a href="/terms/">Terms</a>
         {__GA4_ID__ && <button type="button" id="analytics-settings" hidden>Analytics settings</button>}
-        <a href="https://en.nia.gov.cn/n147418/n147463/c183412/content.html">Immigration authority ↗</a>
       </div>
     </div>
   </footer>

@@ -9,10 +9,11 @@
   },
   "machines": {
     "author": "Nikolamikovic82",
-    "alt": "Passengers using ticket machines at a Shanghai railway station",
+    "alt": "Illustration: Passengers using ticket machines at a Shanghai railway station",
     "source": "https://commons.wikimedia.org/wiki/File%3ARailway_station%2C_Shanghai.jpg",
-    "width": 750,
-    "height": 1000
+    "width": 1500,
+    "height": 750,
+    "edited": true
   },
   "juyong": {
     "author": "Huangdan2060",
@@ -32,17 +33,19 @@
   },
   "gates": {
     "author": "AmiCridosa",
-    "alt": "Ticket barriers and service counter at Malianwa station in Beijing",
+    "alt": "Illustration: Ticket barriers and service counter at Malianwa station in Beijing",
     "source": "https://commons.wikimedia.org/wiki/File%3A18_%E9%A9%AC%E8%BF%9E%E6%B4%BC_%E5%8F%B0_15.jpg",
-    "width": 1000,
-    "height": 750
+    "width": 1500,
+    "height": 750,
+    "edited": true
   },
   "metro": {
     "author": "Liuxingy",
-    "alt": "Subway entrance outside Beijing Railway Station",
+    "alt": "Illustration: Subway entrance outside Beijing Railway Station",
     "source": "https://commons.wikimedia.org/wiki/File%3A%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%81%E5%8C%97%E4%BA%AC%E7%AB%99%E8%BF%9B%E7%AB%99%E5%8F%A3.jpg",
-    "width": 1000,
-    "height": 563
+    "width": 1500,
+    "height": 750,
+    "edited": true
   },
   "capital": {
     "author": "Hermann Luyken",

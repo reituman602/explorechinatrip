@@ -1,0 +1,317 @@
+<button type="button" class="search-trigger" aria-label="Search site" title="Search ( / )">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="11" cy="11" r="7"/>
+    <path d="m20 20-3.8-3.8"/>
+  </svg>
+  <span>Search</span>
+</button>
+
+<dialog class="search-dialog" aria-label="Search Explore China Trip">
+  <div class="search-box">
+    <div class="search-head">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="m20 20-3.8-3.8"/>
+      </svg>
+      <input type="search" class="search-input" placeholder="Search visas, 240h transit, Alipay, 12306, Chengdu…" autocomplete="off" spellcheck="false" aria-label="Search guides and tools"/>
+      <button type="button" class="search-close" aria-label="Close search">Esc</button>
+    </div>
+    <p class="search-status" role="status" aria-live="polite"></p>
+    <div class="search-results"></div>
+  </div>
+</dialog>
+
+<script>
+  const trigger = document.querySelector<HTMLButtonElement>('.search-trigger');
+  const dialog = document.querySelector<HTMLDialogElement>('.search-dialog');
+  if (trigger && dialog) {
+    const input = dialog.querySelector<HTMLInputElement>('.search-input')!;
+    const closeBtn = dialog.querySelector<HTMLButtonElement>('.search-close')!;
+    const status = dialog.querySelector<HTMLElement>('.search-status')!;
+    const list = dialog.querySelector<HTMLElement>('.search-results')!;
+
+    type Item = { title: string; path: string; category: string; description: string; keywords: string };
+    const popularPaths = [
+      '/visa/240-hour-transit-without-visa/',
+      '/tools/china-trip-date-planner/',
+      '/tools/china-trip-cost-calculator/',
+      '/guides/china-payment-apps/',
+      '/visa/us-citizens-china/',
+    ];
+
+    let index: Item[] | null = null;
+    let loading: Promise<Item[]> | null = null;
+    let activeIdx = -1;
+
+    async function ensureIndex(): Promise<Item[]> {
+      if (index) return index;
+      if (!loading) {
+        status.textContent = 'Loading index…';
+        loading = fetch('/search.json')
+          .then(r => { if (!r.ok) throw Error(); return r.json() as Promise<Item[]>; })
+          .then(data => { index = data; return data; })
+          .catch(() => {
+            loading = null;
+            status.textContent = 'Search index unavailable right now.';
+            return [] as Item[];
+          });
+      }
+      return loading;
+    }
+
+    function score(item: Item, terms: string[]): number {
+      const title = item.title.toLowerCase();
+      const cat = item.category.toLowerCase();
+      const desc = item.description.toLowerCase();
+      const kw = item.keywords.toLowerCase();
+      let total = 0;
+      for (const t of terms) {
+        let hit = 0;
+        if (title.includes(t)) hit += 10;
+        if (cat.includes(t)) hit += 5;
+        if (desc.includes(t)) hit += 4;
+        if (kw.includes(t)) hit += 2;
+        if (!hit) return 0;
+        total += hit;
+      }
+      return total;
+    }
+
+    function render(items: Item[], query: string) {
+      list.replaceChildren();
+      activeIdx = -1;
+      const q = query.trim().toLowerCase();
+      if (!q) {
+        const picks = popularPaths
+          .map(p => items.find(i => i.path === p))
+          .filter((x): x is Item => Boolean(x));
+        status.textContent = 'Popular tools & guides';
+        appendItems(picks);
+        return;
+      }
+      const terms = q.split(/\s+/).filter(Boolean);
+      const matches = items
+        .map(item => ({ item, s: score(item, terms) }))
+        .filter(x => x.s > 0)
+        .sort((a, b) => b.s - a.s)
+        .slice(0, 8)
+        .map(x => x.item);
+
+      if (!matches.length) {
+        status.textContent = `No pages match “${query.trim()}”. Try “240h”, “Alipay”, “eSIM”, “12306” or a city name.`;
+        return;
+      }
+      status.textContent = `${matches.length} result${matches.length === 1 ? '' : 's'}`;
+      appendItems(matches);
+    }
+
+    function appendItems(items: Item[]) {
+      for (const item of items) {
+        const a = document.createElement('a');
+        a.href = item.path;
+        a.className = 'search-item';
+        const top = document.createElement('div');
+        top.className = 'search-item-top';
+        const strong = document.createElement('strong');
+        strong.textContent = item.title;
+        const tag = document.createElement('span');
+        tag.className = 'search-tag';
+        tag.textContent = item.category;
+        top.append(strong, tag);
+        const desc = document.createElement('small');
+        desc.textContent = item.description;
+        a.append(top, desc);
+        list.append(a);
+      }
+    }
+
+    async function openSearch() {
+      if (!dialog.open) dialog.showModal();
+      input.focus();
+      input.select();
+      const items = await ensureIndex();
+      render(items, input.value);
+    }
+
+    trigger.addEventListener('click', openSearch);
+    closeBtn.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', e => {
+      if (e.target === dialog) dialog.close();
+    });
+    input.addEventListener('input', async () => {
+      const items = await ensureIndex();
+      render(items, input.value);
+    });
+    dialog.addEventListener('keydown', e => {
+      const links = [...list.querySelectorAll<HTMLAnchorElement>('a.search-item')];
+      if (!links.length) return;
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        activeIdx = (activeIdx + 1) % links.length;
+        links[activeIdx].focus();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        activeIdx = activeIdx <= 0 ? links.length - 1 : activeIdx - 1;
+        links[activeIdx].focus();
+      } else if (e.key === 'Enter' && document.activeElement === input) {
+        e.preventDefault();
+        links[0].click();
+      }
+    });
+    document.addEventListener('keydown', e => {
+      const tag = (document.activeElement as HTMLElement | null)?.tagName;
+      const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (document.activeElement as HTMLElement | null)?.isContentEditable;
+      if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing && !e.metaKey && !e.ctrlKey && !e.altKey)) {
+        e.preventDefault();
+        openSearch();
+      }
+    });
+  }
+</script>
+
+<style>
+  .search-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 8px;
+    background: transparent;
+    border: 0;
+    border-radius: 6px;
+    color: var(--ink) !important;
+    font: 550 14px/1 var(--sans);
+    cursor: pointer;
+  }
+  .search-trigger:hover, .search-trigger:focus-visible {
+    background: transparent;
+    color: var(--rust) !important;
+  }
+  @media (max-width: 980px) {
+    .search-trigger span { display: none; }
+    .search-trigger { padding: 0; }
+  }
+
+  .search-dialog {
+    width: min(620px, 92vw);
+    margin: min(11vh, 84px) auto auto;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 0 24px 60px rgb(20 20 19 / .22);
+  }
+  .search-dialog::backdrop {
+    background: rgb(20 20 19 / .46);
+    backdrop-filter: blur(2px);
+  }
+  .search-box {
+    display: flex;
+    flex-direction: column;
+    max-height: min(72vh, 560px);
+  }
+  .search-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .search-head svg { color: var(--muted); flex-shrink: 0; }
+  .search-input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    font: 400 16px/1.4 var(--sans);
+    color: var(--ink);
+    outline: none;
+    min-height: 36px;
+  }
+  .search-close {
+    background: var(--pale);
+    color: var(--muted) !important;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 5px 9px;
+    font: 600 11.5px/1 var(--mono);
+    min-height: 30px;
+  }
+  .search-close:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff !important;
+  }
+  .search-status {
+    margin: 0;
+    padding: 10px 16px 6px;
+    font: 600 11.5px/1.4 var(--mono);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .search-results {
+    overflow-y: auto;
+    padding: 4px 10px 12px;
+  }
+  .search-item {
+    display: block;
+    padding: 11px 10px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .search-item + .search-item {
+    border-top: 1px solid var(--line);
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+  }
+  .search-item:hover, .search-item:focus-visible {
+    background: var(--pale);
+    color: var(--ink);
+    outline: none;
+  }
+  .search-item-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .search-item strong {
+    font: 650 15px/1.35 var(--sans);
+    color: var(--ink);
+  }
+  .search-item:hover strong, .search-item:focus-visible strong {
+    color: var(--rust);
+  }
+  .search-tag {
+    flex-shrink: 0;
+    font: 600 11px/1 var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 3px 6px;
+    border-radius: 3px;
+  }
+  .search-item small {
+    display: block;
+    margin-top: 3px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+  @media (max-width: 600px) {
+    .search-dialog {
+      width: 96vw;
+      margin-top: 14px;
+    }
+    .search-box { max-height: 80vh; }
+    .search-item { padding: 12px 8px; }
+  }
+</style>

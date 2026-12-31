@@ -201,7 +201,7 @@ for(const [path,html] of pages){
   assert.doesNotMatch(html,/AggregateRating|"@type":"Product"|REPLACE_|TODO_VERIFY/);
   for(const [,href] of html.matchAll(/<a [^>]*href="([^"]*)"/g))checkLink(path,href);
   const footer=html.match(/<footer>([\s\S]*?)<\/footer>/)?.[1];
-  for(const href of ['/#tools','/about/','/contact/','/methodology/',...categories,...policies]){
+  for(const href of ['/#tools','/about/','/contact/',...categories,...policies]){
     assert.ok(footer?.includes('href="'+href+'"'),path+' footer → '+href);
   }
   const island=html.match(/<astro-island [^>]+>/g)??[];
