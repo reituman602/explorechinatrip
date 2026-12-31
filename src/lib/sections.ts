@@ -2,7 +2,15 @@ import type { CollectionEntry } from 'astro:content';
 
 type Category = CollectionEntry<'guides'>['data']['category'];
 
-export const sections = {
+type Section = {
+  label: string;
+  title: string;
+  seoDescription?: string;
+  intro: string;
+  next: [string, string];
+};
+
+export const sections: Record<Category, Section> = {
   visa: {
     label: 'Visa',
     title: 'China visas and visa-free entry',
@@ -12,6 +20,7 @@ export const sections = {
   guides: {
     label: 'Guides',
     title: 'China travel guides',
+    seoDescription: 'Choose where to stay in Shanghai, Chengdu, Chongqing or Zhangjiajie. Set up mobile payments, pick an eSIM and see which tickets to book ahead.',
     intro: 'Choose a base in Shanghai, Chengdu, Chongqing or Zhangjiajie. Set up your phone and payments before leaving home. Then check train times and decide which attraction tickets to reserve first.',
     next: ['Calculate ticket release times', '/tools/china-trip-date-planner/'],
   },
@@ -24,7 +33,8 @@ export const sections = {
   itineraries: {
     label: 'Itineraries',
     title: 'China itineraries',
+    seoDescription: 'Compare China itineraries for 7, 9, 10 or 14 days. See where to stay, how to travel between cities and which stops to skip if time is tight.',
     intro: 'Compare one week in Beijing and Xi’an, nine days from Chengdu to Zhangjiajie, ten days with Shanghai or two weeks with a detour to Guilin and Yangshuo. Each route keeps transfer days flexible.',
     next: ['Calculate your trip costs', '/tools/china-trip-cost-calculator/'],
   },
-} satisfies Record<Category, { label: string; title: string; intro: string; next: [string, string] }>;
+};

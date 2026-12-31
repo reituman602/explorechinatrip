@@ -48,7 +48,7 @@ const routeFor = (slug: string) => routes.find(r => r.slug === slug);
 const list = category === 'itineraries' ? [...entries].sort((a,b) =>
   (routeFor(a.data.slug)?.days ?? 0) - (routeFor(b.data.slug)?.days ?? 0)) : entries;
 ---
-<BaseLayout title={section.title} description={section.intro} schema={{'@type':'CollectionPage', name:section.title}}>
+<BaseLayout title={section.title} description={section.seoDescription ?? section.intro} schema={{'@type':'CollectionPage', name:section.title}}>
   <article class="article">
     <a class="eyebrow" href="/">Explore China Trip</a>
     <h1>{section.title}</h1>

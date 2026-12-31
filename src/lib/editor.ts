@@ -1,3 +1,10 @@
+// Site ownership is independent of the configurable article byline.
+export const siteOperator = {
+  name: 'Bob Tong',
+  location: 'Hangzhou, China',
+  email: 'contact@explorechinatrip.com',
+} as const;
+
 const name = import.meta.env.PUBLIC_EDITOR_NAME?.trim();
 const bio = import.meta.env.PUBLIC_EDITOR_BIO?.trim();
 const profile = import.meta.env.PUBLIC_EDITOR_PROFILE?.trim();

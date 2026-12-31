@@ -1,4 +1,5 @@
 ---
+import { siteOperator } from '../lib/editor';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 <BaseLayout title="Privacy Policy" description="How Explore China Trip handles planning tools, inquiry records, international referrals, affiliate tracking and requests to delete your data.">
@@ -7,7 +8,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <h1>Privacy Policy</h1>
     <p class="lede">You can use all seven planning tools without giving us your name or email. {__INQUIRIES_OPEN__ ? 'If you request a local introduction, we need contact details to reply.' : 'Local introductions are closed. We do not accept new inquiries or collect trip requests through this site.'}</p>
     <p>The quote comparison calculates totals in your browser. We do not store your quotes, put them in a link or send them to an operator.</p>
-    <p>Explore China Trip manages the information described here. Contact <a href="mailto:contact@explorechinatrip.com">contact@explorechinatrip.com</a> about your data or to request deletion.</p>
+    <p>{siteOperator.name}, based in {siteOperator.location}, runs Explore China Trip and is responsible for the personal information described in this policy. Contact <a href={'mailto:' + siteOperator.email}>{siteOperator.email}</a> about your data or to request deletion.</p>
 
     <h2>Browsing and sharing a route</h2>
     <p>Cloudflare delivers our pages and processes technical information such as your IP address and browser details. The planning tools run in your browser. The transit checker puts your selected passport country, stops and travel times after the hash sign in a share link. The date planner also uses the part after the hash sign to share selected dates and planning options. Neither tool attaches your results to an inquiry. Anyone you send the link to can read those details.</p>
@@ -17,17 +18,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <ol>
       <li><strong>Spam checks.</strong> Cloudflare Turnstile evaluates browser and device signals. Our server sends the verification token and your IP address to Cloudflare for validation. We use a salted hash of the IP address for daily rate limiting and save the hash with the inquiry. See <a href="https://developers.cloudflare.com/turnstile/reference/turnstile-privacy-addendum/">Cloudflare’s Turnstile privacy notice</a>.</li>
       <li><strong>Review.</strong> We store your name, email, trip description, optional preferences and consent record in Cloudflare D1. We use party size, budget and trip length to estimate a total and suggest either self-service guides or a local introduction. You can ask the editor to review that suggestion.</li>
-      <li><strong>Private notification.</strong> Our administrator receives only the inquiry reference, budget tier, party size and selected cities in a private Telegram chat. We keep the full request in D1 for restricted staff review. Please leave out passport numbers, bank details and information about other people that we do not need.</li>
+      <li><strong>Private notification.</strong> Our administrator receives only the inquiry reference, budget tier, party size and selected cities in a private Telegram chat. We keep the full request in D1 for review by the site operator. Please leave out passport numbers, bank details and information about other people that we do not need.</li>
     </ol>
 
     <h2 id="sharing">Cross-border sharing and consent</h2>
     <p>When introductions are open, we ask for explicit consent before you submit. Cloudflare and Telegram may process information outside your country. Privacy protections and ways to seek redress can differ between countries. If you decline, you can still use the <a href="/#tools">tools and guides</a>.</p>
     <p>If you request a quote when introductions are open, we may send a de-identified brief to one or two local operators in China after checking their credentials. It can include an inquiry reference, destinations, travel month, party size and type, trip length, requested services and budget. It excludes your name, email, IP hash and original free-text message. A distinctive itinerary may still be recognizable.</p>
-    <p>Our team relays the initial proposal. A self-service recommendation stays with our team. If you later contact an operator directly, review its privacy practices before sending personal documents.</p>
+    <p>The site operator relays the initial proposal. If we recommend a self-service guide, we do not forward your inquiry to a travel provider. If you later contact an operator directly, review its privacy practices before sending personal documents.</p>
 
     <h2>Retention and deletion</h2>
     <p>We set a 12-month retention period for personal information in D1. Each inquiry expires after 365 days. When introductions are open, a daily job removes expired records and rate-limit entries for previous UTC dates. Saving a valid inquiry also removes expired records. Deletion can occur after expiry if a job is delayed. A D1 deletion does not automatically erase Telegram messages or copies held by operators.</p>
-    <p>To request deletion or withdraw your consent, write to <a href="mailto:contact@explorechinatrip.com">contact@explorechinatrip.com</a> from the address you used. Include the approximate submission date. We may ask for enough information to verify the request and locate related copies.</p>
+    <p>To request deletion or withdraw your consent, write to <a href={'mailto:' + siteOperator.email}>{siteOperator.email}</a> from the address you used. Include the approximate submission date. We may ask for enough information to verify the request and locate related copies.</p>
     <p>Depending on where you live, the GDPR, China’s Personal Information Protection Law (PIPL) or other laws may give you rights to access, correct, copy or delete your information, restrict or object to processing, and complain to a supervisory authority. Withdrawing consent affects future processing and may prevent us from continuing a referral.</p>
 
     <h2>Site measurement</h2>

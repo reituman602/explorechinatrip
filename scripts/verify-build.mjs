@@ -159,7 +159,11 @@ for(const [path,html] of pages){
   const graph=JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/s)[1])['@graph'];
   assert.equal(html.includes('id="analytics-choice"'),Boolean(ga4Id),path);
   assert.ok(!html.includes('editor@explorechinatrip.com'),path);
-  if (['/terms/','/methodology/','/privacy-policy/'].includes(path)) assert.ok(html.includes('mailto:contact@explorechinatrip.com'),path);
+  if (['/terms/','/methodology/','/privacy-policy/'].includes(path)) {
+    const body = html.match(/<main[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? '';
+    assert.match(body, /Bob Tong[^<]*Hangzhou, China/, path);
+    assert.ok(body.includes('mailto:contact@explorechinatrip.com'),path);
+  }
   if (['Article','WebApplication'].includes(graph[2]?.['@type'])) {
     assert.ok(sitemap.includes('<loc>'+url+'</loc><lastmod>'+graph[2].dateModified+'</lastmod>'),path);
     assert.ok(html.includes('datetime="'+graph[2].dateModified+'"'),path);
