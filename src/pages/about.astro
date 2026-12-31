@@ -1,0 +1,43 @@
+---
+import { editor, siteOperator } from '../lib/editor';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const schema = {
+  '@type': 'AboutPage',
+  name: 'About Explore China Trip',
+  mainEntity: { '@id': 'https://explorechinatrip.com/methodology/#org' },
+};
+---
+<BaseLayout
+  title="About Us"
+  description="Who runs Explore China Trip, how we verify China visa and transport rules from Hangzhou, and how the site stays independent."
+  schema={schema}
+>
+<article class="article prose">
+  <span class="eyebrow">About</span>
+  <h1>Who runs Explore China Trip</h1>
+  <p class="lede">{siteOperator.name} publishes Explore China Trip from {siteOperator.location} to give independent international travelers verifiable China entry rules, route calculators and realistic cost baselines.</p>
+
+  <h2>Why this site exists</h2>
+  <p>Planning a first trip to China breaks down on practical details that rarely appear in generic destination blogs: whether a flight sequence qualifies for 240-hour visa-free transit, when foreign cards may incur the standard 3% fee above ¥200 on Alipay and WeChat Pay (subject to wallet promotions and checkout disclosures), which phone models lose eSIM support, and when museum or train bookings actually open.</p>
+  <p>Explore China Trip focuses on those exact bottlenecks. Every guide starts from the issuing policy notice, operator tariff, or timetable rather than recycled forum advice, and pairs the written explanation with client-side calculators you can test with your own passport, dates and cities.</p>
+
+  <h2>Editorial team</h2>
+  {editor ? (
+    <section id="editor">
+      <h3>{editor.name} · Responsible editor</h3>
+      <p>{editor.description}</p>
+      {editor.sameAs && <p><a href={editor.sameAs[0]}>Editor profile ↗</a></p>}
+    </section>
+  ) : (
+    <p>{siteOperator.name} writes, maintains and reviews the guides and calculators from {siteOperator.location}.</p>
+  )}
+  <p>Read our full <a href="/methodology/">editorial methodology, source hierarchy and funding disclosures</a> to see how we date reviews, handle conflicting notices and label affiliate links.</p>
+
+  <h2>Independence and boundaries</h2>
+  <p>Explore China Trip is an independent travel publication, not a licensed travel agency, visa expediter or booking platform. We never process travel payments, hold customer funds or issue immigration approvals. Some hotel, rail and tour pages contain clearly labeled affiliate links that pay a small commission at no extra cost to you, and every comparison table keeps at least one official or public option alongside commercial links.</p>
+
+  <h2>Get in touch</h2>
+  <p>Spotted an outdated policy notice, fare change or broken link? Visit our <a href="/contact/">contact page</a> or email <a href={'mailto:' + siteOperator.email}>{siteOperator.email}</a>. Confirmed factual errors are corrected within 48 hours.</p>
+</article>
+</BaseLayout>

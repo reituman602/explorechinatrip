@@ -9,12 +9,12 @@ import {meta as calendar} from '../lib/tools/holidays-2027.json';
 import rules from '../lib/twov/rules.2026-08-20.json';
 import hainan from '../lib/twov/hainan.json';
 const tools = [
-  ['passport','240-hour transit checker','Check your passport, ports and onward flight.','/visa/240-hour-transit-without-visa/'],
-  ['calendar','Trip date planner','See holiday crowds and ticket release dates.','/tools/china-trip-date-planner/'],
+  ['passport','240-hour visa-free transit','Check your passport, ports and onward route.','/visa/240-hour-transit-without-visa/'],
+  ['calendar','2027 trip date planner','Check holidays and ticket release times.','/tools/china-trip-date-planner/'],
   ['budget','Trip cost calculator','Compare three budgets for your travel group.','/tools/china-trip-cost-calculator/'],
-  ['train','Train vs flight','Compare door-to-door times on 30 routes.','/guides/china-high-speed-trains-12306-vs-trip/'],
-  ['wallet','Payment fees','Calculate card fees before you pay.','/guides/china-payment-apps/'],
-  ['phone','eSIM readiness','Check your phone and roaming options.','/guides/china-esim-vpn/']
+  ['train','Train vs. flight','Compare door-to-door times on 30 routes.','/guides/china-high-speed-trains-12306-vs-trip/'],
+  ['wallet','Alipay & WeChat Pay fees','Estimate card fees before you pay.','/guides/china-payment-apps/'],
+  ['phone','China eSIM check','Check your phone and roaming options.','/guides/china-esim-vpn/']
 ] as const;
 const guides = (await getCollection('guides')).sort((a,b)=>a.id.localeCompare(b.id));
 import home from '../lib/home.json';

@@ -6,7 +6,7 @@ const info=inventory();
 const articles=info.reviews.filter(x=>x.last).length;
 assert.ok(articles>=19);
 assert.equal(info.pages.filter(x=>x.tool).length,7);
-assert.equal(info.pages.filter(x=>x.card).length,articles+12);
+assert.equal(info.pages.filter(x=>x.card).length,articles+14);
 assert.ok(!readdirSync('dist').includes('admin'));
 assert.equal(new Set(info.slots.map(s=>s.id)).size,info.slots.length);
 assert.ok(info.slots.length<=25);

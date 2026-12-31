@@ -31,7 +31,7 @@ const includes=JSON.parse(read('_routes.json')).include;
 assert.deepEqual(includes,['/api/inquiries','/api/inquiries/']);
 const articles=readdirSync('src/content/guides',{recursive:true}).filter(f=>f.endsWith('.mdx')).map(f=>'/'+f.replaceAll('\\','/').slice(0,-4)+'/');
 assert.ok(articles.length>=19);
-assert.equal(paths.length,11+articles.length);
+assert.equal(paths.length,13+articles.length);
 for(const path of articles)assert.ok(pages.has(path),path);
 const home=JSON.parse(readFileSync('src/lib/home.json'));
 for(const path of [home.href,...home.destinations.map(d=>d[3]),...home.featured])assert.ok(pages.get('/').includes('href="'+path+'"'),path);
@@ -159,7 +159,7 @@ for(const [path,html] of pages){
   const graph=JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/s)[1])['@graph'];
   assert.equal(html.includes('id="analytics-choice"'),Boolean(ga4Id),path);
   assert.ok(!html.includes('editor@explorechinatrip.com'),path);
-  if (['/terms/','/methodology/','/privacy-policy/'].includes(path)) {
+  if (['/about/','/contact/','/terms/','/methodology/','/privacy-policy/'].includes(path)) {
     const body = html.match(/<main[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? '';
     assert.match(body, /Bob Tong[^<]*Hangzhou, China/, path);
     assert.ok(body.includes('mailto:contact@explorechinatrip.com'),path);
@@ -201,7 +201,7 @@ for(const [path,html] of pages){
   assert.doesNotMatch(html,/AggregateRating|"@type":"Product"|REPLACE_|TODO_VERIFY/);
   for(const [,href] of html.matchAll(/<a [^>]*href="([^"]*)"/g))checkLink(path,href);
   const footer=html.match(/<footer>([\s\S]*?)<\/footer>/)?.[1];
-  for(const href of ['/#tools','/methodology/',...categories,...policies]){
+  for(const href of ['/#tools','/about/','/contact/','/methodology/',...categories,...policies]){
     assert.ok(footer?.includes('href="'+href+'"'),path+' footer → '+href);
   }
   const island=html.match(/<astro-island [^>]+>/g)??[];

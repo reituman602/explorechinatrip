@@ -33,6 +33,7 @@ export function headersForBuild(source, enabled) {
 const standalone = {
   '/':'2026-12-30', '/visa/':'2026-12-30', '/guides/':'2026-12-30',
   '/compare/':'2026-12-30', '/itineraries/':'2026-12-30',
+  '/about/':'2026-12-30', '/contact/':'2026-12-30',
   '/methodology/':'2026-12-30', '/privacy-policy/':'2026-12-30',
   '/terms/':'2026-12-30', '/plan-your-trip/':'2026-12-30'
 };

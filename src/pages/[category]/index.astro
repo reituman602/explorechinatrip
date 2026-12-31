@@ -51,7 +51,7 @@ const list = category === 'itineraries' ? [...entries].sort((a,b) =>
 <BaseLayout title={section.title} description={section.seoDescription ?? section.intro} schema={{'@type':'CollectionPage', name:section.title}}>
   <article class="article">
     <a class="eyebrow" href="/">Explore China Trip</a>
-    <h1>{section.title}</h1>
+    <h1>{section.h1 ?? section.title}</h1>
     <p class="lede">{section.intro}</p>
     <section class="guide-choice">
       <h2>{choices.question}</h2>

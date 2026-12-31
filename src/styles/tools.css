@@ -116,10 +116,25 @@
 .tool .actions { gap: 10px; }
 
 @media (max-width: 620px) {
+  .tool { padding: 16px; margin: 20px 0; }
   .fields { grid-template-columns: minmax(0, 1fr); }
-  .tool .result { padding: 14px; }
+  .tool .result { padding: 14px; margin-top: 16px; }
   .tool h2 { font-size: 20px; }
   .tool .callout { padding: 12px; }
+  .tool :is(input[type=checkbox], input[type=radio]) {
+    width: 18px;
+    height: 18px;
+    vertical-align: -4px;
+  }
+  .tool .chip, .tool .pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 8px 12px;
+    margin: 4px 6px 4px 0;
+  }
+  .tool button { min-height: 44px; }
+  .tool summary { padding-block: 6px; }
 }
 
 .tool .choice {
@@ -206,8 +221,9 @@
   .inquiry .places { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .inquiry .places span { padding: 8px 6px; font-size: 13px; }
   .progress-steps li { flex-direction: column; font-size: 11px; }
-  .inquiry .actions button, .budget .actions button { font-size: 13.5px; padding: 10px 12px; }
+  .inquiry .actions button, .budget .actions button { font-size: 13.5px; padding: 10px 12px; min-height: 44px; }
   .budget .counts { gap: 8px; }
+  .budget > button.choice { width: 100%; }
 }
 
 .scenarios {

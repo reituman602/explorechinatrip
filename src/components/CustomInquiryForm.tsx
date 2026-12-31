@@ -200,9 +200,9 @@ export default function CustomInquiryForm({ siteKey }: { siteKey: string; }) {
     <div hidden={step !== 1} data-step="1">
       <p>These details are optional. Leave the month blank if your dates are flexible.</p>
       <div className="fields">
-        <label>Adults<input type="number" name="adults" min="1" max="50" /></label>
-        <label>Children<input type="number" name="children" min="0" max="49" /></label>
-        <label>Days<input type="number" name="estimatedDays" min="1" max="90" /></label>
+        <label>Adults<input type="number" inputMode="numeric" name="adults" min="1" max="50" /></label>
+        <label>Children<input type="number" inputMode="numeric" name="children" min="0" max="49" /></label>
+        <label>Days<input type="number" inputMode="numeric" name="estimatedDays" min="1" max="90" /></label>
         <label>Travel month<input type="month" name="travelTimeframe" placeholder="YYYY-MM" /></label>
       </div>
       {groups.map(([name, title, options]) => <fieldset key={name}>

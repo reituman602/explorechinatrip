@@ -1,0 +1,42 @@
+---
+import { siteOperator } from '../lib/editor';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const schema = {
+  '@type': 'ContactPage',
+  name: 'Contact Explore China Trip',
+  mainEntity: { '@id': 'https://explorechinatrip.com/methodology/#org' },
+};
+---
+<BaseLayout
+  title="Contact Us"
+  description="Email Explore China Trip for policy corrections, broken links, or partnership questions. Confirmed errors are corrected within 48 hours."
+  schema={schema}
+>
+<article class="article prose">
+  <span class="eyebrow">Contact</span>
+  <h1>Contact Explore China Trip</h1>
+  <p class="lede">Email <a href={'mailto:' + siteOperator.email}>{siteOperator.email}</a> to report a policy update, flag a broken link, or ask an editorial question. {siteOperator.name} operates the site from {siteOperator.location} and reviews incoming messages directly.</p>
+
+  <h2>Report a correction (48-hour pledge)</h2>
+  <p>Immigration rules, attraction ticket rules and transport fares change without warning. If you find an error on any page or calculator, email <a href={'mailto:' + siteOperator.email}>{siteOperator.email}</a> with:</p>
+  <ul>
+    <li>The exact page URL where you saw the issue.</li>
+    <li>What changed and the date you encountered it.</li>
+    <li>A link to the official notice, airline rule, or ticket page if you have one.</li>
+  </ul>
+  <p>Do not attach passport scans, visa stickers, booking codes or payment receipts. We review factual reports and update confirmed errors within 48 hours, logging the new review date on the page. See our <a href="/methodology/">editorial methodology</a> for how updates are verified.</p>
+
+  <h2>Partnerships and press</h2>
+  <p>For affiliate, media or local contributor inquiries, write to <a href={'mailto:' + siteOperator.email}>{siteOperator.email}</a> with your organization name, website and scope. We do not sell paid guest posts, sponsored rankings or unlabelled link placements.</p>
+
+  <h2>What we cannot answer by email</h2>
+  <p>Explore China Trip is an independent publication, not a travel agency or government office. We cannot pre-approve visa eligibility, override an airline check-in desk, or book tickets on your behalf.</p>
+  <ul>
+    <li><strong>Official entry and transit rulings:</strong> call the <a href="https://en.nia.gov.cn/n147418/n147468/c194788/content.html">National Immigration Administration 12367 hotline</a> and confirm boarding requirements with your operating airline.</li>
+    <li><strong>Self-serve planning tools:</strong> check your route with the <a href="/visa/240-hour-transit-without-visa/">240-hour transit checker</a>, <a href="/tools/china-trip-date-planner/">trip date planner</a>, or <a href="/tools/china-trip-cost-calculator/">trip cost calculator</a>.</li>
+  </ul>
+
+  <p>Learn more <a href="/about/">about Explore China Trip</a> or read our <a href="/privacy-policy/">privacy policy</a> before emailing.</p>
+</article>
+</BaseLayout>

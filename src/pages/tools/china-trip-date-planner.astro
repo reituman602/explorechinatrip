@@ -4,10 +4,10 @@ import DatePlanner from '../../components/DatePlanner';
 import VerifiedBadge from '../../components/VerifiedBadge.astro';
 import calendar from '../../lib/tools/holidays-2027.json';
 ---
-<BaseLayout title="China trip date planner 2027" description="Check holiday pressure, makeup workdays and ticket release times in your time zone. Download train and Forbidden City reminders." schema={{'@type':'WebApplication',dateModified:calendar.meta.verifiedDate,name:'China trip date planner',applicationCategory:'TravelApplication',operatingSystem:'Any',offers:{'@type':'Offer',price:'0',priceCurrency:'USD'}}}>
+<BaseLayout title="China Travel Calendar 2027: Holidays and Ticket Reminders" description="Check Chinese public holidays and weekend workdays in 2027. See ticket release times in your time zone and save train and Forbidden City reminders." schema={{'@type':'WebApplication',dateModified:calendar.meta.verifiedDate,name:'China trip date planner',applicationCategory:'TravelApplication',operatingSystem:'Any',offers:{'@type':'Offer',price:'0',priceCurrency:'USD'}}}>
 <article class="article prose">
   <div class="meta"><span class="eyebrow">Planning tools</span><VerifiedBadge date={calendar.meta.verifiedDate}/></div>
-  <h1>China trip date planner 2027</h1>
+  <h1>Plan your 2027 China trip around holidays and ticket sales</h1>
   <p class="lede">Compare dates before you commit to a hotel. Your start date doubles as the rail travel date for the reminder.</p>
   <DatePlanner client:idle/><noscript><p>Enable JavaScript to use these controls. The example cannot update offline.</p></noscript>
   <p>Before the reminder fires, <a href="/guides/china-high-speed-trains-12306-vs-trip/">compare train and flight times</a>. If your preferred train sells out, will the next one arrive before your <a href="/compare/china-hotels-for-foreigners/">hotel’s late check-in cutoff</a>?</p>

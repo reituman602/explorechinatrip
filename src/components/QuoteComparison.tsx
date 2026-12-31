@@ -17,7 +17,7 @@ export default function QuoteComparison() {
     <p>Use the same date, hours and currency for both. Enter a bundled price once. Type 0 for included or unused items and leave unknown costs blank.</p>
     <div className="fields">
       <label>Travelers
-        <input type="number" min="1" max="999" step="1" value={people} onChange={e => setPeople(e.target.value)} />
+        <input type="number" inputMode="numeric" min="1" max="999" step="1" value={people} onChange={e => setPeople(e.target.value)} />
       </label>
       <label>Currency · no conversion
         <select value={currency} onChange={e => setCurrency(e.target.value)}>

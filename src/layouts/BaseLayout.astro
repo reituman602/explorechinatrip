@@ -3,6 +3,7 @@ import '../styles/global.css';
 import AnalyticsChoice from '../components/AnalyticsChoice.astro';
 import ShareMenu from '../components/ShareMenu.astro';
 import { sections } from '../lib/sections';
+import { siteOperator } from '../lib/editor';
 interface Props { title: string; description: string; schema?: Record<string, unknown>; noindex?: boolean; }
 const {title,description,schema,noindex = false} = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site).href;
@@ -17,7 +18,22 @@ const parts = Astro.url.pathname.split('/').filter(Boolean);
 const section = parts.length === 2 && sections[parts[0] as keyof typeof sections];
 const card = new URL('/og/' + (parts[0] === '404' || parts[0] === '404.html' ? '404' : parts.at(-1) || 'home') + '.png', home).href;
 const graph = [
-  {'@type':'Organization','@id':home+'methodology/#org', name:'Explore China Trip', url:home},
+  {
+    '@type':'Organization',
+    '@id':home+'methodology/#org',
+    name:'Explore China Trip',
+    url:home,
+    email:siteOperator.email,
+    founder:{'@type':'Person', name:siteOperator.name},
+    publishingPrinciples:home+'methodology/',
+    contactPoint:{
+      '@type':'ContactPoint',
+      contactType:'editorial and reader inquiries',
+      email:siteOperator.email,
+      url:home+'contact/',
+      availableLanguage:['English','Chinese'],
+    },
+  },
   {'@type':'BreadcrumbList', itemListElement:[
     {'@type':'ListItem',position:1,name:'Home',item:home},
     ...(section?[{'@type':'ListItem',position:2,name:section.label,item:home+parts[0]+'/'}]:[]),
@@ -71,6 +87,8 @@ const graph = [
         {Object.entries(sections).map(([key, section]) => <a href={'/'+key+'/'}>{section.label}</a>)}
       </div>
       <div class="footer-row">
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
         <a href="/methodology/">Methodology &amp; disclosures</a>
         <a href="/privacy-policy/">Privacy Policy</a>
         <a href="/terms/">Terms</a>

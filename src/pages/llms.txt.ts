@@ -8,6 +8,8 @@ export const GET: APIRoute = async ({site}) => {
     ['China trip cost calculator','tools/china-trip-cost-calculator/'],
     ['China trip date planner','tools/china-trip-date-planner/'],
     ...(__INQUIRIES_OPEN__ ? [['Local operator introductions','plan-your-trip/']] : []),
+    ['About Us','about/','Who runs Explore China Trip from Hangzhou, editorial verification standards and independence boundaries.'],
+    ['Contact Us','contact/','Email contact@explorechinatrip.com for policy corrections (48-hour pledge), broken links or partnership inquiries.'],
     ['Editorial methodology','methodology/'],
     ['Privacy Policy','privacy-policy/'],
     ['Terms','terms/'],

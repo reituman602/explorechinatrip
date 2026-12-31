@@ -54,7 +54,7 @@ export default function TripBudget() {
     <div className="fields counts">
       {(['days','travelers','rooms'] as const).map(key => <label key={key}>
         {{days:'Days',travelers:'Travelers',rooms:'Rooms'}[key]}
-        <input type="number" min="1" max={key === 'days' ? 90 : 50} step="1"
+        <input type="number" inputMode="numeric" min="1" max={key === 'days' ? 90 : 50} step="1"
           value={input[key]} onChange={e => change({[key]:e.target.value})}/>
       </label>)}
     </div>

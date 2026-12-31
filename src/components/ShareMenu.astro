@@ -74,7 +74,7 @@ const channels = [
 </script>
 <style>
   .share { position: relative; }
-  summary { display:flex; align-items:center; justify-content:center; gap:7px; min-height:40px; min-width:38px; cursor:pointer; list-style:none; color:var(--ink); }
+  summary { display:flex; align-items:center; justify-content:center; gap:7px; min-height:44px; min-width:44px; cursor:pointer; list-style:none; color:var(--ink); }
   summary::-webkit-details-marker { display:none; }
   summary:hover, .share[open] summary { color:var(--rust); }
   summary:focus-visible { outline:2px solid var(--rust); outline-offset:2px; }
@@ -87,7 +87,7 @@ const channels = [
   .panel strong { display:block; font:600 21px/1.25 var(--serif); margin-bottom:10px; }
   .panel p, [role=status] { font-size:13px; color:var(--muted); line-height:1.45; }
   .panel p { margin-bottom:10px; }
-  .panel a { border-top:1px solid var(--line); display:flex; justify-content:space-between; padding:10px 0; }
+  .panel a { border-top:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; min-height:44px; padding:10px 0; }
   .panel a span { color:var(--rust); }
   .panel button, input { width:100%; margin-top:8px; }
   .panel [hidden] { display:none; }
