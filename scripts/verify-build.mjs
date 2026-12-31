@@ -26,6 +26,7 @@ const pages=new Map(files.map(file=>['/'+file.replace(/index\.html$/,''),read(fi
 const paths=[...pages.keys()].filter(path=>path!=='/404.html');
 const llms=read('llms.txt');
 const sitemap=read('sitemap-0.xml');
+assert.equal(read('sitemap.xml'),sitemap);
 assert.equal(sitemap.match(/<lastmod>/g)?.length,sitemap.match(/<loc>/g)?.length);
 const includes=JSON.parse(read('_routes.json')).include;
 assert.deepEqual(includes,['/api/inquiries','/api/inquiries/']);

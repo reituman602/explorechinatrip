@@ -53,6 +53,7 @@ export async function finishSeo(settings) {
     return loc+'<lastmod>'+date+'</lastmod>';
   });
   writeFileSync('dist/sitemap-0.xml',sitemap);
+  writeFileSync('dist/sitemap.xml',sitemap);
   console.log(enabled ? 'Search indexing enabled for the custom domain only.' : 'Testing mode: noindex on every host.');
 
   // ICO directory with PNG frames from the existing vector mark.
